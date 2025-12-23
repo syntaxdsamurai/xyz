@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About BYTO | Revolutionizing Indian Logistics</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* BYTO Theme */
+        --byto-primary: #ff914d;
+        --byto-primary-rgb: 255, 145, 77;
+        --byto-primary-light: #ffa46f;
+        --byto-primary-dark: #e67e3c;
+        --byto-background-light: #fffefb;
+        --byto-background-section: #ffffff;
+        --byto-text-primary: #1f2937;
+        --byto-text-secondary: #4b5563;
+        --byto-text-on-primary: #ffffff;
+        --byto-border-light: #f3f4f6;
+        --byto-border-medium: #e5e7eb;
+        --byto-font-family: "Poppins", sans-serif;
+        --byto-focus-shadow-color: rgba(255, 145, 77, 0.3);
+        --byto-card-shadow: 0 8px 25px rgba(45, 55, 72, 0.08);
+        --byto-card-hover-shadow: 0 12px 35px rgba(45, 55, 72, 0.12);
+        --byto-button-shadow: 0 4px 12px rgba(255, 145, 77, 0.2);
+        --byto-button-hover-shadow: 0 7px 16px rgba(255, 145, 77, 0.3);
+        --byto-border-radius: 8px;
+        --byto-border-radius-large: 12px; /* Adjusted for consistency */
+        --transition-speed: 0.3s;
+        --easing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 100%;
+      }
+      body {
+        font-family: var(--byto-font-family);
+        color: var(--byto-text-secondary);
+        line-height: 1.8;
+        background-color: var(--byto-background-light);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .page-wrapper {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      section {
+        padding: 5.5rem 0; /* Standardized padding */
+        overflow: hidden;
+        position: relative;
+      }
+      section.less-padding {
+        padding: 4rem 0;
+      }
+      section.bg-white {
+        background-color: var(--byto-card-background);
+      }
+      section.bg-light {
+        background-color: var(--byto-background-light);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath fill='%23e0d9d1' fill-opacity='0.15' d='M4 0h1v1H4V0zm2 1h1v1H6V1zM0 2h1v1H0V2zm6 0h1v1H6V2zM1 3h1v1H1V3zm4 0h1v1H5V3zm-3 1h1v1H2V4zm4 0h1v1H6V4zM3 5h1v1H3V5zm2 1h1v1H5V6zM0 6h1v1H0V6zm6 0h1v1H6V6zM1 7h1v1H1V7zm4 0h1v1H5V7z'%3E%3C/path%3E%3C/svg%3E");
+      }
+      section.bg-primary-gradient {
+        background: linear-gradient(
+          135deg,
+          var(--byto-primary),
+          var(--byto-primary-dark)
+        );
+        color: var(--byto-text-on-primary);
+      }
+      section.bg-primary-gradient h2,
+      section.bg-primary-gradient h3,
+      section.bg-primary-gradient p {
+        color: var(--byto-text-on-primary);
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-weight: 700;
+        color: var(--byto-text-primary);
+        line-height: 1.3;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        font-size: clamp(3rem, 6vw, 4rem);
+        letter-spacing: -1.5px;
+        font-weight: 800;
+      }
+      h2 {
+        font-size: clamp(2.2rem, 5vw, 2.75rem);
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-weight: 700;
+      }
+      h3 {
+        font-size: clamp(1.5rem, 4vw, 1.75rem);
+        margin-bottom: 1.25rem;
+        font-weight: 600;
+      }
+      h4 {
+        font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      p {
+        font-size: 1.05rem; /* Larger body */
+        margin-bottom: 1.5rem;
+        color: var(--byto-text-secondary);
+        max-width: 700px;
+      }
+      p.lead {
+        font-size: clamp(1.2rem, 3vw, 1.4rem);
+        font-weight: 400;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+      a {
+        color: var(--byto-primary);
+        text-decoration: none;
+        transition: color var(--transition-speed);
+        font-weight: 500;
+      }
+      a:hover {
+        color: var(--byto-primary-dark);
+      }
+      .section-subtitle {
+        font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+        color: var(--byto-text-secondary);
+        text-align: center;
+        max-width: 800px;
+        margin: -1rem auto 4rem auto;
+        line-height: 1.7;
+      }
+      hr.styled-divider {
+        border: 0;
+        height: 3px;
+        width: 80px;
+        background: var(--byto-primary-light);
+        margin: 4rem auto;
+        border-radius: 2px;
+        opacity: 0.5;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-block;
+        border-radius: var(--byto-border-radius);
+        padding: 14px 38px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: center;
+        cursor: pointer;
+        transition: all var(--transition-speed) var(--easing-function);
+        border: 2px solid transparent;
+      }
+      .btn-primary {
+        background: var(--byto-primary);
+        border-color: var(--byto-primary);
+        color: var(--byto-text-on-primary);
+        box-shadow: var(--byto-button-shadow);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--byto-button-hover-shadow);
+        background: var(--byto-primary-light);
+        border-color: var(--byto-primary-light);
+      }
+      .btn-outline {
+        background: transparent;
+        border-color: var(--byto-primary);
+        color: var(--byto-primary);
+      }
+      .btn-outline:hover {
+        background: var(--byto-primary);
+        color: var(--byto-text-on-primary);
+        transform: translateY(-2px);
+      }
+      .btn-ghost-on-orange {
+        background-color: var(--byto-text-on-primary);
+        border-color: var(--byto-text-on-primary);
+        color: var(--byto-primary-dark);
+        box-shadow: none;
+        font-weight: 700;
+      }
+      .btn-ghost-on-orange:hover {
+        background-color: rgba(255, 255, 255, 0.9);
+        transform: translateY(-2px);
+        color: var(--byto-primary-dark);
+        border-color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* Animation Utility */
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 0.7s var(--easing-function),
+          transform 0.7s var(--easing-function);
+      }
+      .animate-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Card Base Style */
+      .card {
+        background-color: var(--byto-card-background);
+        border-radius: var(--byto-border-radius-large);
+        padding: 2.5rem;
+        box-shadow: var(--byto-card-shadow);
+        transition: transform var(--transition-speed),
+          box-shadow var(--transition-speed);
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--byto-card-hover-shadow);
+      }
+
+      /* --- Hero Section --- */
+      <!-- .hero-section-about {
+        background: linear-gradient(
+          145deg,
+          var(--byto-primary),
+          var(--byto-primary-dark)
+        );
+        padding: 8rem 0;
+        text-align: center;
+        color: var(--byto-text-on-primary);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-section-about::before,
+      .hero-section-about::after {
+        content: "";
+        position: absolute;
+        border-radius: 40% 60% 60% 40% / 70% 30% 70% 30%;
+        opacity: 0.1;
+        background: var(--byto-text-on-primary);
+        animation: float 12s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      .hero-section-about::before {
+        width: 400px;
+        height: 400px;
+        top: -100px;
+        left: 10%;
+        animation-duration: 13s;
+      }
+      .hero-section-about::after {
+        width: 350px;
+        height: 350px;
+        bottom: -120px;
+        right: 15%;
+        animation-duration: 11s;
+        animation-delay: 1s;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px) rotate(0deg) scale(1);
+        }
+        50% {
+          transform: translateY(-25px) rotate(15deg) scale(1.05);
+        }
+        100% {
+          transform: translateY(0px) rotate(0deg) scale(1);
+        }
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      .hero-content h1 {
+        color: var(--byto-text-on-primary);
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .hero-content p.lead {
+        color: rgba(255, 255, 255, 0.95);
+        max-width: 800px;
+        margin: 0 auto 3rem auto;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+      -->
+
+			/* --- Mission / Vision Section --- */
+			.mission-vision-section .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+      .mission-box,
+      .vision-box {
+        padding: 0;
+      } /* Remove card padding here */
+      .mission-box h3,
+      .vision-box h3 {
+        color: var(--byto-primary);
+        font-size: 1.7rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .mission-box h3 .icon,
+      .vision-box h3 .icon {
+        font-size: 1.4rem;
+        color: var(--byto-primary);
+        opacity: 0.8;
+      }
+      .mission-box p,
+      .vision-box p {
+        font-size: 1.05rem;
+        max-width: 100%;
+        color: var(--byto-text-secondary);
+        font-weight: 400;
+        line-height: 1.8;
+        margin: 0;
+      }
+
+      /* --- BYTO Difference Section --- */
+      .difference-section h2 {
+        margin-bottom: 1rem;
+      }
+      .difference-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+      }
+      .difference-card {
+        background: var(--byto-card-background);
+        padding: 2.5rem;
+        border-radius: var(--byto-border-radius);
+        text-align: left;
+        box-shadow: var(--byto-card-shadow);
+        transition: transform var(--transition-speed),
+          box-shadow var(--transition-speed);
+        border-top: 4px solid var(--byto-primary-light);
+      }
+      .difference-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--byto-card-hover-shadow);
+      }
+      .difference-card .icon {
+        font-size: 2.5rem;
+        color: var(--byto-primary);
+        margin-bottom: 1.25rem;
+      }
+      .difference-card h4 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        color: var(--byto-text-primary);
+      }
+      .difference-card p {
+        font-size: 0.95rem;
+        margin-bottom: 0;
+        max-width: 100%;
+        line-height: 1.7;
+        color: var(--byto-text-secondary);
+      }
+
+      /* --- Journey Section (Timeline) --- */
+      .journey-section h2 {
+        margin-bottom: 1.5rem;
+      }
+      .journey-intro {
+        max-width: 800px;
+        margin: 0 auto 4.5rem auto;
+        text-align: center;
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+      .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 3rem auto;
+        list-style: none;
+        padding: 1rem 0;
+      }
+      .timeline::before {
+        /* The vertical line */
+        content: "";
+        position: absolute;
+        top: 15px;
+        bottom: 15px;
+        left: 19px; /* Center based on 42px dot width */
+        width: 4px;
+        background: var(--byto-border-light);
+        border-radius: 2px;
+        z-index: 1;
+      }
+      .timeline::after {
+        /* The progress overlay */
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 19px;
+        width: 4px;
+        background: var(--byto-primary);
+        height: var(--timeline-progress, 0%);
+        z-index: 2;
+        border-radius: 2px;
+        transition: height 0.6s ease-out;
+      }
+      .timeline-item {
+        padding: 0 0 50px 70px; /* Space for dot+padding */
+        position: relative;
+        background: inherit;
+      }
+      .timeline-marker {
+        /* Combined dot and icon container */
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        left: 0px;
+        background-color: var(--byto-card-background);
+        border: 3px solid var(--byto-border-medium);
+        top: 0;
+        border-radius: 50%;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.5s, background-color 0.5s;
+      }
+      .timeline-marker i {
+        /* The Font Awesome icon */
+        font-size: 1.1rem;
+        color: var(--byto-text-placeholder);
+        transition: color 0.5s;
+      }
+      /* Active state on scroll */
+      .timeline-item.is-visible .timeline-marker {
+        border-color: var(--byto-primary);
+        background-color: var(--byto-primary);
+      }
+      .timeline-item.is-visible .timeline-marker i {
+        color: var(--byto-text-on-primary);
+      }
+      /* Specific Icons */
+      .timeline-item[data-icon="rocket"] .timeline-marker i::before {
+        content: "\f135";
+      }
+      .timeline-item[data-icon="cloud"] .timeline-marker i::before {
+        content: "\f0c2";
+      }
+      .timeline-item[data-icon="route"] .timeline-marker i::before {
+        content: "\f57b";
+      }
+      .timeline-item[data-icon="mobile"] .timeline-marker i::before {
+        content: "\f10b";
+      }
+      .timeline-item[data-icon="star"] .timeline-marker i::before {
+        content: "\f005";
+      }
+
+      .timeline-content {
+        padding: 5px 0 0 10px;
+        position: relative;
+      }
+      .timeline-content h3 {
+        margin-top: 0;
+        color: var(--byto-text-primary);
+        font-size: 1.4rem;
+        margin-bottom: 0.6rem;
+        font-weight: 600;
+      }
+      .timeline-content p {
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 100%;
+        color: var(--byto-text-secondary);
+      }
+      .timeline-date {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--byto-primary-dark);
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+
+      /* --- Technology Section --- */
+      .technology-section h2 {
+        margin-bottom: 1rem;
+      }
+      .technology-section .content-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem; /* Increased gap */
+        align-items: center;
+      }
+      .tech-list {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0 0 0;
+      }
+      .tech-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .tech-list .icon {
+        font-size: 1.8rem;
+        color: var(--byto-primary);
+        flex-shrink: 0;
+        width: 40px;
+        text-align: center;
+        margin-top: 5px;
+      }
+      .tech-list h4 {
+        font-size: 1.2rem;
+        margin-bottom: 0.4rem;
+      }
+      .tech-list p {
+        font-size: 1rem;
+        margin-bottom: 0;
+        line-height: 1.7;
+        max-width: 100%;
+      }
+      .tech-image-placeholder {
+        background: var(--byto-background-light);
+        border: 1px solid var(--byto-border-light);
+        border-radius: var(--byto-border-radius-large);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 400px;
+        text-align: center;
+        color: var(--byto-text-placeholder);
+        font-style: italic;
+        padding: 2rem;
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.03);
+      }
+      .tech-image-placeholder i {
+        font-size: 5rem;
+        color: var(--byto-border-medium);
+        margin-bottom: 1rem;
+      }
+
+      /* --- Our Network Section --- */
+      .network-section h2 {
+        margin-bottom: 1rem;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        text-align: center;
+        margin-top: 3.5rem;
+      }
+      .stat-item {
+        background: var(--byto-card-background);
+        padding: 2.5rem 1.5rem;
+        border-radius: var(--byto-border-radius);
+        box-shadow: var(--byto-card-shadow);
+        transition: transform var(--transition-speed),
+          box-shadow var(--transition-speed);
+        border-bottom: 4px solid var(--byto-primary-light);
+      }
+      .stat-item:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--byto-card-hover-shadow);
+      }
+      .stat-item span {
+        display: block;
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--byto-primary);
+        line-height: 1.1;
+        margin-bottom: 0.5rem;
+      }
+      .stat-item p {
+        font-size: 1rem;
+        color: var(--byto-text-secondary);
+        font-weight: 500;
+        margin: 0;
+      }
+      .network-description {
+        text-align: center;
+        margin-top: 3.5rem;
+        font-size: 1.1rem;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* --- Commitment Section --- */
+      .commitment-section h2 {
+        margin-bottom: 1rem;
+      }
+      .commitment-section .content-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 4rem;
+        align-items: center;
+      } /* Text right */
+      .commitment-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .commitment-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        background: transparent;
+        padding: 0;
+      }
+      .commitment-item .icon {
+        font-size: 2rem;
+        color: var(--byto-primary);
+        margin-top: 5px;
+        width: 40px;
+        flex-shrink: 0;
+        text-align: center;
+      }
+      .commitment-item h4 {
+        margin-bottom: 0.5rem;
+        font-size: 1.25rem;
+      }
+      .commitment-item p {
+        margin-bottom: 0;
+        font-size: 1rem;
+        max-width: 100%;
+        line-height: 1.7;
+      }
+      .commitment-image-placeholder {
+        background: var(--byto-background-light);
+        border: 1px solid var(--byto-border-light);
+        border-radius: var(--byto-border-radius-large);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 400px;
+        text-align: center;
+        color: var(--byto-text-placeholder);
+        font-style: italic;
+        padding: 2rem;
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.03);
+      }
+      .commitment-image-placeholder i {
+        font-size: 6rem;
+        color: var(--byto-border-medium);
+        margin-bottom: 1rem;
+      }
+
+      /* --- Values Section --- */
+      .values-section h2 {
+        margin-bottom: 1rem;
+      }
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .value-card {
+        background: var(--byto-card-background);
+        padding: 2.5rem 2rem;
+        border-radius: var(--byto-border-radius);
+        text-align: center;
+        box-shadow: var(--byto-card-shadow);
+        border: 1px solid var(--byto-border-light);
+        transition: all var(--transition-speed) var(--easing-function);
+      }
+      .value-card:hover {
+        transform: scale(1.03); /* Scale instead of lift */
+        box-shadow: var(--byto-card-hover-shadow);
+        border-color: var(--byto-primary-light);
+      }
+      .value-card .icon-wrapper {
+        width: 65px;
+        height: 65px;
+        border-radius: var(--byto-border-radius-large); /* More rounded */
+        background-color: rgba(var(--byto-primary-rgb), 0.1);
+        color: var(--byto-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        transition: background-color var(--transition-speed),
+          color var(--transition-speed), transform var(--transition-speed);
+      }
+      .value-card:hover .icon-wrapper {
+        background-color: var(--byto-primary);
+        color: var(--byto-text-on-primary);
+        transform: rotate(10deg);
+      }
+      .value-card .icon {
+        font-size: 1.8rem;
+      }
+      .value-card h4 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      .value-card p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      /* --- Team Section (Text Only) --- */
+      .team-section h2 {
+        margin-bottom: 1rem;
+      }
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2.5rem;
+      }
+      .team-card {
+        background: var(--byto-card-background);
+        border-radius: var(--byto-border-radius);
+        text-align: left;
+        padding: 2.5rem;
+        border: 1px solid var(--byto-border-light);
+        transition: all var(--transition-speed) var(--easing-function);
+        position: relative;
+        box-shadow: 0 2px 5px rgba(45, 55, 72, 0.04);
+      }
+      .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--byto-card-shadow);
+        border-color: var(--byto-border-light);
+      }
+      .team-card h4 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      .team-card .role {
+        font-size: 1rem;
+        color: var(--byto-primary);
+        font-weight: 500;
+        margin-bottom: 1.25rem;
+        display: block;
+      }
+      .team-card p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+      } /* Bio text */
+      .team-card blockquote {
+        border-left: 3px solid var(--byto-primary);
+        padding-left: 1.5rem;
+        margin: 1.5rem 0;
+        font-style: italic;
+        color: var(--byto-text-secondary);
+        font-size: 1rem;
+        font-weight: 500;
+      }
+      .team-social-links {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--byto-border-light);
+      }
+      .team-social-links a {
+        color: var(--byto-text-secondary);
+        margin-right: 1rem;
+        font-size: 1.3rem;
+      }
+      .team-social-links a:hover {
+        color: var(--byto-primary);
+      }
+
+      /* --- Partners & Recognition Section --- */
+      .partners-section h3 {
+        text-align: center;
+        font-size: 1.3rem;
+        color: var(--byto-text-secondary);
+        font-weight: 500;
+        margin-bottom: 3rem;
+      }
+      .logo-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4rem;
+        filter: grayscale(100%);
+        opacity: 0.6;
+        transition: all var(--transition-speed);
+      }
+      .logo-grid:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+      .logo-item {
+        text-align: center;
+        padding: 0 1rem;
+      }
+      .logo-item span {
+        display: block;
+        font-style: italic;
+        color: var(--byto-text-placeholder);
+        border: 1px dashed var(--byto-border-medium);
+        padding: 20px 40px;
+        border-radius: var(--byto-border-radius);
+      }
+      .recognition-text {
+        text-align: center;
+        margin-top: 3.5rem;
+        font-style: italic;
+        color: var(--byto-text-secondary);
+        font-weight: 500;
+        font-size: 1rem;
+      }
+
+      /* --- Join Us Section --- */
+      .join-us-section {
+        text-align: center;
+        padding: 5rem 0;
+      }
+      .join-us-section h2 {
+        color: var(--byto-text-primary);
+      }
+      .join-us-section p {
+        max-width: 650px;
+        margin: -1rem auto 2.5rem auto;
+        font-size: 1.15rem;
+        line-height: 1.7;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 992px) {
+        /* Tablet */
+        h1 {
+          font-size: 3rem;
+        }
+        h2 {
+          font-size: 2.5rem;
+        }
+        h3 {
+          font-size: 1.6rem;
+        }
+        section {
+          padding: 4.5rem 0;
+        }
+        .hero-section-about {
+          padding: 7rem 0;
+        }
+        .hero-content h1 {
+          font-size: 3.25rem;
+        }
+        .hero-content p.lead {
+          font-size: 1.25rem;
+        }
+        .mission-vision-section .grid {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .timeline::before,
+        .timeline::after {
+          left: 20px;
+        }
+        .timeline-item {
+          padding-left: 65px;
+          padding-right: 10px;
+        }
+        .timeline-marker {
+          left: 0;
+        }
+        .technology-section .content-wrapper,
+        .commitment-section .content-wrapper {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .tech-image-placeholder,
+        .commitment-image-placeholder {
+          order: -1;
+          margin-bottom: 2.5rem;
+          max-width: 500px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem;
+        }
+        .values-grid,
+        .team-grid,
+        .services-grid,
+        .difference-grid {
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+      }
+      @media (max-width: 767px) {
+        /* Mobile */
+        h1 {
+          font-size: 2.5rem;
+          letter-spacing: -1px;
+        }
+        h2 {
+          font-size: 2rem;
+          margin-bottom: 1.5rem;
+        }
+        h3 {
+          font-size: 1.5rem;
+        }
+        h4 {
+          font-size: 1.15rem;
+        }
+        section {
+          padding: 3.5rem 0;
+        }
+        .page-wrapper {
+          padding: 0 1rem;
+        }
+        .hero-section-about {
+          padding: 5.5rem 0 6.5rem 0;
+        }
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+        .hero-content p.lead {
+          font-size: 1.1rem;
+        }
+        .btn {
+          padding: 12px 30px;
+          font-size: 0.95rem;
+        }
+        .section-subtitle {
+          font-size: 1rem;
+          margin-bottom: 3rem;
+        }
+        .mission-vision-section .grid {
+          gap: 2.5rem;
+        }
+        .timeline::before,
+        .timeline::after {
+          left: 15px;
+        }
+        .timeline-item {
+          padding-left: 50px;
+          padding-right: 0;
+          margin-bottom: 35px;
+        }
+        .timeline-marker {
+          left: -2px;
+          width: 34px;
+          height: 34px;
+        }
+        .timeline-marker i {
+          font-size: 0.9rem;
+        }
+        .timeline-content {
+          padding: 2px 0 0 5px;
+        }
+        .timeline-content h3 {
+          font-size: 1.2rem;
+        }
+        .services-grid,
+        .stats-grid,
+        .difference-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .stat-item span {
+          font-size: 2.8rem;
+        }
+        .team-grid,
+        .values-grid {
+          grid-template-columns: 1fr;
+        }
+        .team-card,
+        .value-card {
+          padding: 2rem 1.5rem;
+        }
+        .commitment-item {
+          flex-direction: column;
+          text-align: center;
+          gap: 0.5rem;
+          align-items: center;
+          padding: 1rem;
+          background: var(--byto-card-background);
+          border-radius: var(--byto-border-radius);
+          box-shadow: var(--byto-card-shadow);
+        }
+        .commitment-item .icon {
+          margin-bottom: 0.5rem;
+        }
+        .logo-grid {
+          gap: 2rem;
+          justify-content: space-around;
+        }
+        .logo-item span {
+          padding: 15px 25px;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+  <header id="main-header" class="sticky top-0 z-50 bg-transparent" style="height: 75px;">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <a href="#" class="text-3xl font-bold byto-orange-text" style="font-family: 'Poppins', sans-serif; font-weight: 800;">BYTO</a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="#" class="text-base text-text-primary hover:text-byto-orange active-link">Home</a>
+                <a href="#solutions" class="text-base text-text-primary hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="text-base text-text-primary hover:text-byto-orange">About BYTO</a>
+                <a href="regpage.html" class="text-base text-text-primary hover:text-byto-orange">For Partners</a>
+                <a href="ContactUs.html" class="text-base text-text-primary hover:text-byto-orange">Support</a>
+            </nav>
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="SignUp.html" class="text-base text-text-primary hover:text-byto-orange">Login</a>
+                <a href="Tracking.html" class="btn btn-primary text-sm">Track Shipment</a>
+            </div>
+            <div class="lg:hidden">
+                <button id="mobile-menu-button" aria-label="Open menu" class="text-text-primary hover:text-byto-orange focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 transform -translate-x-full lg:hidden transition-transform duration-300 ease-in-out">
+        <div class="fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm" id="mobile-sidebar-overlay"></div>
+        <div class="relative w-72 max-w-[calc(100%-3rem)] h-full bg-[var(--bg-page-primary)] shadow-xl p-6">
+            <div class="flex items-center justify-between mb-8">
+                <a href="#" class="text-2xl font-extrabold byto-orange-text">BYTO</a>
+                <button id="close-sidebar-button" aria-label="Close menu" class="text-text-secondary hover:text-byto-orange">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-3">
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Home</a>
+                <a href="#solutions" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">About BYTO</a>
+                <a href="#partners" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">For Partners</a>
+                <a href="#support" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Support</a>
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">My Profile</a>
+            </nav>
+            <div class="mt-10 pt-6 border-t border-[var(--border-color)] space-y-4">
+                <a href="#" class="block text-center text-byto-orange font-semibold hover:underline">Login / Sign Up</a>
+                <a href="#tracking-page" class="block text-center btn btn-primary w-full py-2.5">Track Shipment</a>
+            </div>
+        </div>
+    </div>
+    <section class="hero-section-about">
+      <div class="hero-content page-wrapper">
+        <h1 class="animate-on-scroll">
+          Engineering the Future of Indian Logistics.
+        </h1>
+        <p class="lead animate-on-scroll" style="animation-delay: 0.1s">
+          BYTO combines cutting-edge technology with deep operational expertise
+          to deliver transparent, reliable, and efficient transportation
+          solutions, empowering growth across the nation.
+        </p>
+        <a
+          href="#journey"
+          class="btn btn-ghost-on-orange animate-on-scroll"
+          style="animation-delay: 0.3s"
+          >Discover Our Story</a
+        >
+      </div>
+    </section>
+
+    <section class="mission-vision-section bg-light">
+      <div class="page-wrapper">
+        <h2 class="animate-on-scroll">Our Purpose</h2>
+        <div class="grid">
+          <div class="mission-box animate-on-scroll">
+            <h3>
+              <span class="icon"><i class="fas fa-rocket"></i></span> Our
+              Mission
+            </h3>
+            <p>
+              To make logistics fundamentally simple, transparent, and
+              accessible for every business and individual in India through
+              dependable, tech-forward transportation services.
+            </p>
+          </div>
+          <div
+            class="vision-box animate-on-scroll"
+            style="animation-delay: 0.1s"
+          >
+            <h3>
+              <span class="icon"><i class="fas fa-binoculars"></i></span> Our
+              Vision
+            </h3>
+            <p>
+              To be India's most trusted and efficient digital logistics
+              platform, fostering economic growth and seamless connectivity,
+              particularly within Tier 2 & Tier 3 cities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="difference-section bg-white">
+      <div class="page-wrapper">
+        <h2>The BYTO Advantage</h2>
+        <p class="section-subtitle">
+          We deliver more than just goods; we provide a smarter, smoother, more
+          reliable logistics experience engineered for India.
+        </p>
+        <div class="difference-grid">
+          <div class="difference-card animate-on-scroll">
+            <span class="icon"><i class="fas fa-shield-alt"></i></span>
+            <h4>Unwavering Reliability</h4>
+            <p>
+              Count on timely pickups, secure transit, proactive issue
+              resolution, and consistent service quality backed by robust
+              operational processes.
+            </p>
+          </div>
+          <div
+            class="difference-card animate-on-scroll"
+            style="animation-delay: 0.1s"
+          >
+            <span class="icon"><i class="fas fa-brain"></i></span>
+            <h4>Intelligent Technology</h4>
+            <p>
+              Our AI-driven platform provides precise real-time tracking,
+              predictive ETAs, optimized routing, and seamless digital
+              interactions.
+            </p>
+          </div>
+          <div
+            class="difference-card animate-on-scroll"
+            style="animation-delay: 0.2s"
+          >
+            <span class="icon"><i class="fas fa-handshake"></i></span>
+            <h4>Customer Partnership</h4>
+            <p>
+              We go beyond transactions, offering dedicated support and
+              flexible, tailored solutions focused on your specific logistics
+              needs.
+            </p>
+          </div>
+          <div
+            class="difference-card animate-on-scroll"
+            style="animation-delay: 0.3s"
+          >
+            <span class="icon"><i class="fas fa-network-wired"></i></span>
+            <h4>Extensive & Growing Network</h4>
+            <p>
+              Connecting major hubs with emerging Tier 2/3 cities through an
+              expanding, meticulously verified operational footprint across
+              India.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="journey-section bg-light">
+      <div class="page-wrapper">
+        <h2>Our Journey: From Vision to Velocity</h2>
+        <div class="journey-intro animate-on-scroll">
+          <p>
+            Launched in Jaipur (2021) to tackle regional logistics
+            inefficiencies, BYTO's growth has been driven by innovation and a
+            commitment to service. We're building more than a transport network;
+            we're creating pathways for progress.
+          </p>
+        </div>
+        <ul class="timeline">
+          <li class="timeline-item animate-on-scroll" data-icon="rocket">
+            <div class="timeline-content">
+              <span class="timeline-date">2021: Foundation & Seed</span>
+              <h3>The Spark in Jaipur</h3>
+              <p>
+                Identified critical logistics gaps in Tier 2/3 markets.
+                Developed initial platform concept focused on LCVs and secured
+                seed funding to build our core team and technology.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item animate-on-scroll" data-icon="cloud">
+            <div class="timeline-content">
+              <span class="timeline-date">2022: Platform Launch</span>
+              <h3>Hitting the Road</h3>
+              <p>
+                BYTO V1.0 launched operations within Rajasthan. Onboarded and
+                rigorously verified our first 150+ driver partners, establishing
+                robust operational SOPs and achieving high initial customer
+                satisfaction.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item animate-on-scroll" data-icon="route">
+            <div class="timeline-content">
+              <span class="timeline-date"
+                >2023: Tech Enhancement & Expansion</span
+              >
+              <h3>Building Bridges</h3>
+              <p>
+                Expanded network to key North Indian states (Delhi NCR, Gujarat,
+                Haryana). Deployed V2.0 platform featuring enhanced real-time
+                GPS tracking and dynamic route optimization algorithms.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item animate-on-scroll" data-icon="mobile">
+            <div class="timeline-content">
+              <span class="timeline-date"
+                >2024: Mobile Ecosystem & B2B Focus</span
+              >
+              <h3>BYTO On The Go</h3>
+              <p>
+                Launched dedicated Android & iOS apps, significantly boosting
+                user engagement. Secured major B2B contracts in FMCG and
+                manufacturing sectors. Crossed 50,000+ shipment milestone.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item animate-on-scroll" data-icon="star">
+            <div class="timeline-content">
+              <span class="timeline-date">2025 & Future</span>
+              <h3>Scaling Nationally</h3>
+              <p>
+                Focusing on achieving pan-India coverage, integrating advanced
+                AI for predictive analytics and load consolidation, piloting EV
+                fleet options, and launching enhanced B2B dashboard features.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="technology-section">
+      <div class="page-wrapper content-wrapper">
+        <div class="tech-text animate-on-scroll">
+          <h2>Intelligent Logistics Platform</h2>
+          <p class="lead" style="max-width: 100%">
+            Our custom-built technology stack is the core of our operation,
+            ensuring efficiency, transparency, and control.
+          </p>
+          <ul class="tech-list">
+            <li>
+              <span class="icon"><i class="fas fa-route"></i></span>
+              <div>
+                <h4>AI Route Optimization</h4>
+                <p>
+                  Considers 20+ real-time variables (traffic, weather, vehicle
+                  type, delivery density) to calculate optimal routes, reducing
+                  transit time by up to 15%.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="icon"><i class="fas fa-broadcast-tower"></i></span>
+              <div>
+                <h4>Precision IoT Tracking</h4>
+                <p>
+                  Multi-constellation GPS provides sub-meter location accuracy.
+                  Future integration planned for temperature/shock sensors for
+                  specialized cargo.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="icon"><i class="fas fa-mobile-alt"></i></span>
+              <div>
+                <h4>Integrated Mobile Apps</h4>
+                <p>
+                  Customer app offers seamless booking, real-time map view,
+                  instant quotes, and digital payments. Driver app provides
+                  navigation, job management, ePoD, and performance tracking.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="icon"><i class="fas fa-chart-pie"></i></span>
+              <div>
+                <h4>Client Analytics Suite</h4>
+                <p>
+                  B2B portal delivers dashboards on spend, on-time performance,
+                  carrier scorecards, lane analysis, and estimated carbon
+                  footprint reduction.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div
+          class="tech-image-placeholder animate-on-scroll"
+          style="animation-delay: 0.1s"
+        >
+          <i
+            class="fas fa-network-wired"
+            style="font-size: 6rem; color: var(--byto-border-medium)"
+          ></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="network-section bg-light">
+      <div class="page-wrapper">
+        <h2>Connecting India, Mile by Mile</h2>
+        <p class="section-subtitle">
+          Our operational footprint is constantly expanding, bringing reliable,
+          tech-enabled logistics to more businesses and communities across the
+          nation.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-item animate-on-scroll">
+            <span>50+</span>
+            <p>Cities Operational</p>
+          </div>
+          <div
+            class="stat-item animate-on-scroll"
+            style="animation-delay: 0.1s"
+          >
+            <span>8+</span>
+            <p>States Covered</p>
+          </div>
+          <div
+            class="stat-item animate-on-scroll"
+            style="animation-delay: 0.2s"
+          >
+            <span>2,500+</span>
+            <p>Verified Vehicles</p>
+          </div>
+          <div
+            class="stat-item animate-on-scroll"
+            style="animation-delay: 0.3s"
+          >
+            <span>1M+</span>
+            <p>Kilometers Covered Monthly</p>
+          </div>
+        </div>
+        <p class="network-description animate-on-scroll">
+          Actively serving businesses and individuals in Rajasthan, Delhi NCR,
+          Haryana, Gujarat, Punjab, Uttar Pradesh, Madhya Pradesh, and
+          Maharashtra, with ongoing expansion into Southern and Eastern India
+          scheduled through 2025-2026.
+        </p>
+      </div>
+    </section>
+
+    <section class="commitment-section">
+      <div class="page-wrapper content-wrapper">
+        <div
+          class="commitment-image-placeholder animate-on-scroll"
+          style="animation-delay: 0.1s"
+        >
+          <i
+            class="fas fa-hands-helping"
+            style="font-size: 6rem; color: var(--byto-border-medium)"
+          ></i>
+        </div>
+        <div class="commitment-text animate-on-scroll">
+          <h2>Our Commitment</h2>
+          <p style="max-width: 100%; margin-bottom: 2rem">
+            We are dedicated to building a logistics ecosystem founded on trust,
+            responsibility, and long-term partnership.
+          </p>
+          <div class="commitment-item">
+            <span class="icon"><i class="fas fa-handshake"></i></span>
+            <div>
+              <h4>Service Partnership</h4>
+              <p>
+                We succeed when you succeed. We offer proactive support and
+                flexible solutions tailored to your unique logistics challenges.
+              </p>
+            </div>
+          </div>
+          <div class="commitment-item">
+            <span class="icon"><i class="fas fa-user-shield"></i></span>
+            <div>
+              <h4>Safety & Compliance</h4>
+              <p>
+                Rigorous driver vetting, vehicle maintenance checks, adherence
+                to transit regulations, and secure handling protocols are
+                paramount.
+              </p>
+            </div>
+          </div>
+          <div class="commitment-item">
+            <span class="icon"><i class="fas fa-leaf"></i></span>
+            <div>
+              <h4>Sustainable Future</h4>
+              <p>
+                Actively reducing our environmental footprint through route
+                optimization, exploring EV integration, and promoting efficient
+                load consolidation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values-section bg-light">
+      <div class="page-wrapper">
+        <h2>Our Core Values</h2>
+        <p class="section-subtitle">
+          The unchanging principles that define who we are and how we operate.
+        </p>
+        <div class="values-grid">
+          <div class="value-card animate-on-scroll">
+            <div class="icon-wrapper">
+              <span class="icon"><i class="fas fa-medal"></i></span>
+            </div>
+            <h4>Reliability</h4>
+            <p>
+              We deliver on our commitments with consistent performance and
+              dependable service.
+            </p>
+          </div>
+          <div
+            class="value-card animate-on-scroll"
+            style="animation-delay: 0.1s"
+          >
+            <div class="icon-wrapper">
+              <span class="icon"><i class="fas fa-search-location"></i></span>
+            </div>
+            <h4>Transparency</h4>
+            <p>
+              Open communication, clear pricing, and complete visibility
+              throughout the shipment lifecycle.
+            </p>
+          </div>
+          <div
+            class="value-card animate-on-scroll"
+            style="animation-delay: 0.2s"
+          >
+            <div class="icon-wrapper">
+              <span class="icon"><i class="fas fa-lightbulb"></i></span>
+            </div>
+            <h4>Innovation</h4>
+            <p>
+              Continuously improving our technology and processes to deliver
+              smarter, faster logistics solutions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section">
+      <div class="page-wrapper">
+        <h2>Meet The Leadership</h2>
+        <p class="section-subtitle">
+          Combining decades of industry experience with technological foresight
+          to lead BYTO forward.
+        </p>
+        <div class="team-grid">
+          <div class="team-card animate-on-scroll">
+            <h4>Aarav Sharma</h4>
+            <span class="role">Founder & CEO</span>
+            <blockquote>
+              "Our focus is clear: leverage technology to solve the real-world
+              logistics challenges faced by businesses across India, especially
+              beyond the metros."
+            </blockquote>
+            <p>
+              A serial entrepreneur with deep insights into regional supply
+              chains, Aarav founded BYTO with the vision of creating an
+              accessible, efficient logistics network for all.
+            </p>
+            <div class="team-social-links">
+              <a
+                href="#"
+                aria-label="Aarav Sharma LinkedIn Profile"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div
+            class="team-card animate-on-scroll"
+            style="animation-delay: 0.1s"
+          >
+            <h4>Priya Singh</h4>
+            <span class="role">Chief Technology Officer</span>
+            <blockquote>
+              "We build robust, scalable systems centered on data. Reliability
+              and real-time visibility aren't features; they're the foundation
+              of trust."
+            </blockquote>
+            <p>
+              Priya brings 15+ years of experience in architecting
+              high-availability platforms and applying data science to complex
+              operational problems.
+            </p>
+            <div class="team-social-links">
+              <a
+                href="#"
+                aria-label="Priya Singh LinkedIn Profile"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div
+            class="team-card animate-on-scroll"
+            style="animation-delay: 0.2s"
+          >
+            <h4>Rohan Mehta</h4>
+            <span class="role">Head of Operations</span>
+            <blockquote>
+              "Logistics excellence is about precision, process, and people. We
+              empower our driver partners and optimize every step for safe,
+              on-time delivery."
+            </blockquote>
+            <p>
+              Rohan ensures seamless ground operations across BYTO's expanding
+              network, drawing on extensive experience in supply chain
+              optimization and fleet management.
+            </p>
+            <div class="team-social-links">
+              <a
+                href="#"
+                aria-label="Rohan Mehta LinkedIn Profile"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="join-us-section bg-primary-gradient">
+      <div class="page-wrapper" style="text-align: center">
+        <h2 class="animate-on-scroll">Shape the Future With Us</h2>
+        <p
+          class="animate-on-scroll"
+          style="
+            max-width: 650px;
+            margin: -1rem auto 2.5rem auto;
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.9);
+          "
+        >
+          We're building more than a logistics company; we're building
+          connections. Join our talented team and help drive the future of
+          transport in India.
+        </p>
+        <a
+          href="/careers"
+          class="btn btn-ghost-on-orange animate-on-scroll"
+          style="animation-delay: 0.1s"
+          >Explore Careers at BYTO</a
+        >
+      </div>
+    </section>
+    <div id="footer"></div>
+
+    <script>
+      fetch("header.html")
+        .then((res) => res.text())
+        .then((data) => (document.getElementById("header").innerHTML = data));
+
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => (document.getElementById("footer").innerHTML = data));
+
+      // Intersection Observer for Animations & Timeline Progress
+      document.addEventListener("DOMContentLoaded", () => {
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.2,
+        }; // Trigger when 20% visible
+        const timelineObserverOptions = {
+          root: null,
+          rootMargin: "0px -50px -40% 0px",
+          threshold: 0.01,
+        }; // Trigger based on item entering certain part of viewport
+
+        const observerCallback = (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              // Unobserve non-timeline items
+              if (
+                !entry.target.classList.contains("timeline-item") &&
+                !entry.target.closest(".timeline")
+              ) {
+                observer.unobserve(entry.target);
+              }
+            }
+          });
+        };
+
+        const timelineProgressCallback = (entries, observer) => {
+          const timeline = document.querySelector(".timeline");
+          if (!timeline) return;
+
+          let highestVisibleIndex = -1;
+          entries.forEach((entry) => {
+            if (
+              entry.isIntersecting &&
+              entry.target.classList.contains("timeline-item")
+            ) {
+              const itemIndex = Array.from(timeline.children).indexOf(
+                entry.target
+              );
+              highestVisibleIndex = Math.max(highestVisibleIndex, itemIndex);
+              entry.target.classList.add("is-visible"); // Ensure item is marked visible for icon animation
+            }
+          });
+
+          // Calculate progress based on the highest index fully or partially visible
+          if (highestVisibleIndex !== -1) {
+            const progressPercent =
+              ((highestVisibleIndex + 1) / timeline.children.length) * 100;
+            timeline.style.setProperty(
+              "--timeline-progress",
+              `${Math.min(progressPercent, 100)}%`
+            );
+          } else {
+            // Check if timeline top is visible but no items are yet
+            const timelineRect = timeline.getBoundingClientRect();
+            if (
+              timelineRect.top < window.innerHeight &&
+              timelineRect.bottom >= 0
+            ) {
+              timeline.style.setProperty("--timeline-progress", "0%"); // Reset if scrolled back up past first item
+            }
+          }
+        };
+
+        const generalObserver = new IntersectionObserver(
+          observerCallback,
+          observerOptions
+        );
+        const timelineObserver = new IntersectionObserver(
+          timelineProgressCallback,
+          { threshold: 0.1 }
+        ); // Observe timeline container
+        const timelineItemObserver = new IntersectionObserver(
+          observerCallback,
+          { threshold: 0.2 }
+        ); // Observe individual items for animation
+
+        const elementsToAnimate =
+          document.querySelectorAll(".animate-on-scroll");
+        elementsToAnimate.forEach((el) => {
+          if (el.classList.contains("timeline-item")) {
+            timelineItemObserver.observe(el); // Observer for item fade-in
+          } else {
+            generalObserver.observe(el); // Observer for general elements fade-in
+          }
+        });
+
+        const timelineItemsForProgress =
+          document.querySelectorAll(".timeline-item");
+        timelineItemsForProgress.forEach((item) =>
+          timelineProgressObserver.observe(item)
+        ); // Observer for progress line
+      });
+    </script>
+  </body>
+</html>

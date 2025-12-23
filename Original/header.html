@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header id="main-header" class="sticky top-0 z-50 bg-transparent" style="height: 75px;">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <a href="#" class="text-3xl font-bold byto-orange-text" style="font-family: 'Poppins', sans-serif; font-weight: 800;">BYTO</a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="#" class="text-base text-text-primary hover:text-byto-orange active-link">Home</a>
+                <a href="#solutions" class="text-base text-text-primary hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="text-base text-text-primary hover:text-byto-orange">About BYTO</a>
+                <a href="regpage.html" class="text-base text-text-primary hover:text-byto-orange">For Partners</a>
+                <a href="ContactUs.html" class="text-base text-text-primary hover:text-byto-orange">Support</a>
+            </nav>
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="SignUp.html" class="text-base text-text-primary hover:text-byto-orange">Login</a>
+                <a href="Tracking.html" class="btn btn-primary text-sm">Track Shipment</a>
+            </div>
+            <div class="lg:hidden">
+                <button id="mobile-menu-button" aria-label="Open menu" class="text-text-primary hover:text-byto-orange focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 transform -translate-x-full lg:hidden transition-transform duration-300 ease-in-out">
+        <div class="fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm" id="mobile-sidebar-overlay"></div>
+        <div class="relative w-72 max-w-[calc(100%-3rem)] h-full bg-[var(--bg-page-primary)] shadow-xl p-6">
+            <div class="flex items-center justify-between mb-8">
+                <a href="#" class="text-2xl font-extrabold byto-orange-text">BYTO</a>
+                <button id="close-sidebar-button" aria-label="Close menu" class="text-text-secondary hover:text-byto-orange">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-3">
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Home</a>
+                <a href="#solutions" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">About BYTO</a>
+                <a href="#partners" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">For Partners</a>
+                <a href="#support" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Support</a>
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">My Profile</a>
+            </nav>
+            <div class="mt-10 pt-6 border-t border-[var(--border-color)] space-y-4">
+                <a href="#" class="block text-center text-byto-orange font-semibold hover:underline">Login / Sign Up</a>
+                <a href="#tracking-page" class="block text-center btn btn-primary w-full py-2.5">Track Shipment</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

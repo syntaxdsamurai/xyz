@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYTO - Design 10 | Radiant & Dynamic Logistics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --byto-orange: #ff914d;
+            --byto-orange-bright: #ffa94d;
+            --byto-orange-darker: #e67e45;
+            --byto-orange-light: #fff5f0; /* Very light peach for accents */
+            --bg-primary: #ffffff;
+            --bg-accent: #fef8f4; /* Slightly warmer off-white */
+            --text-primary: #2c3033; /* Dark, slightly warm gray */
+            --text-secondary: #555e66; /* Medium warm gray */
+            --border-color: #ffe0cc; /* Light orange/peach border */
+            --shadow-color-rgb: 200, 200, 200; /* Softer gray shadow */
+            --shadow-orange-rgb: 255, 145, 77; /* Orange for glow effects */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            cursor: none; 
+        }
+        .font-display { font-family: 'Manrope', sans-serif; }
+        .byto-orange-text { color: var(--byto-orange); }
+        .bg-byto-orange { background-color: var(--byto-orange); }
+
+        /* Custom Cursor - Design 10 (Orange/White Theme) */
+        .custom-cursor-d10-dot {
+            position: fixed; left: 0; top: 0; width: 10px; height: 10px;
+            background-color: var(--byto-orange); border-radius: 50%;
+            pointer-events: none; transform: translate(-50%, -50%);
+            transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, opacity 0.2s ease, transform 0.05s linear;
+            z-index: 10001;
+        }
+        .custom-cursor-d10-ring {
+            position: fixed; left: 0; top: 0; width: 30px; height: 30px;
+            border: 1px solid var(--byto-orange); border-radius: 50%;
+            pointer-events: none; transform: translate(-50%, -50%);
+            transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, transform 0.1s linear;
+            z-index: 10000; opacity: 0.7;
+        }
+        .custom-cursor-d10-dot.pointer { background-color: rgba(255,145,77,0.5); width: 16px; height: 16px;}
+        .custom-cursor-d10-ring.pointer { width: 40px; height: 40px; border-color: rgba(255,145,77,0.7); opacity: 0.5; }
+        .custom-cursor-d10-dot.text-hover { background-color: var(--text-primary); }
+        .custom-cursor-d10-ring.text-hover { border-color: var(--text-primary); opacity: 0.4; }
+
+
+        /* Header Styling - Design 10 */
+        #main-header {
+            transition: background-color 0.4s ease, box-shadow 0.4s ease, height 0.4s ease, transform 0.4s ease;
+            height: 90px;
+            border-bottom: 1px solid transparent;
+        }
+        #main-header.header-hidden { transform: translateY(-120%); }
+        #main-header.header-scrolled {
+            background-color: rgba(255, 255, 255, 0.9); /* White with slight transparency */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(var(--shadow-color-rgb), 0.08);
+            height: 75px;
+            border-bottom-color: var(--border-color);
+        }
+        #main-header .logo-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--byto-orange);
+            transition: font-size 0.4s ease;
+        }
+        #main-header.header-scrolled .logo-text { font-size: 2.1rem; }
+
+        #main-header nav a {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            position: relative;
+            color: var(--text-secondary);
+            transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+        }
+        #main-header nav a:hover { color: var(--byto-orange); transform: translateY(-1px); }
+        .active-link {
+            color: var(--byto-orange) !important;
+            font-weight: 700;
+        }
+        .active-link::after { /* Subtle underline */
+            content: ''; position: absolute; bottom: -2px; left: 50%;
+            transform: translateX(-50%); width: 50%; height: 2px;
+            background-color: var(--byto-orange);
+            border-radius: 1px;
+        }
+
+        /* Buttons - Design 10: Orange & White theme, clear hover */
+        .btn {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: 8px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            display: inline-flex; align-items: center; justify-content: center;
+            letter-spacing: 0.5px;
+            padding: 16px 38px;
+            border: 2px solid transparent;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--byto-orange);
+            color: white;
+            box-shadow: 0 5px 12px rgba(var(--shadow-orange-rgb), 0.25);
+        }
+        .btn-primary:hover {
+            background: var(--byto-orange-darker);
+            color: white !important;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 7px 18px rgba(var(--shadow-orange-rgb), 0.35);
+        }
+        .btn-secondary { /* Orange outline on light bg */
+            border-color: var(--byto-orange);
+            color: var(--byto-orange);
+            background-color: transparent;
+        }
+        .btn-secondary:hover {
+            background-color: var(--byto-orange);
+            color: white !important;
+            border-color: var(--byto-orange);
+            transform: translateY(-2px) scale(1.02);
+        }
+        .btn-white-outline { /* White outline on orange bg */
+            border-color: rgba(255, 255, 255, 0.9);
+            color: white;
+        }
+        .btn-white-outline:hover {
+            background-color: white;
+            color: var(--byto-orange) !important;
+            border-color: white;
+        }
+        .btn-white-solid { /* Solid white button, for orange backgrounds */
+            background-color: white;
+            color: var(--byto-orange);
+            box-shadow: 0 5px 12px rgba(var(--shadow-color-rgb), 0.1);
+        }
+        .btn-white-solid:hover {
+            background-color: var(--byto-orange-light); /* Light peach hover */
+            color: var(--byto-orange-darker) !important;
+            transform: translateY(-2px) scale(1.02);
+        }
+
+
+        /* Card Styling - Design 10: Light, airy, orange accents */
+        .card-design10 {
+            background-color: var(--bg-primary);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 6px 20px rgba(var(--shadow-color-rgb), 0.07);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            padding: 2.5rem;
+            position: relative;
+        }
+        .card-design10:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(var(--shadow-color-rgb), 0.1);
+        }
+        .card-design10-icon-wrapper {
+            background: var(--byto-orange-light);
+            color: var(--byto-orange);
+            width: 60px; height: 60px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .card-design10:hover .card-design10-icon-wrapper {
+            background: var(--byto-orange);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .section-title-d10 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(2.5rem, 5.5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+        .section-subtitle-d10 {
+            font-size: clamp(1.05rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-left: auto; margin-right: auto;
+            margin-bottom: 4rem;
+            line-height: 1.7;
+        }
+
+        /* Hero Section - Design 10: Light, dynamic particles */
+        .hero-section-d10 {
+            min-height: 95vh; /* Slightly less than full to show scroll hint */
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            background-color: var(--bg-primary);
+        }
+        #hero-particles-js { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .hero-content-d10 { position: relative; z-index: 1; text-align: center; }
+        .hero-headline-d10 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(3.2rem, 8vw, 6.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            letter-spacing: -2px;
+        }
+        .hero-headline-d10 .char { display: inline-block; opacity: 0; transform: translateY(40px); animation: revealCharUp 0.7s forwards; }
+        @keyframes revealCharUp { to { opacity: 1; transform: translateY(0); } }
+
+        .hero-subheadline-d10 {
+            font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 650px; margin: 0 auto 2.5rem auto;
+            line-height: 1.75;
+        }
+
+        /* Scroll-triggered Animations */
+        .animate-on-scroll { opacity: 0; transition: opacity 0.75s ease-out, transform 0.75s ease-out; }
+        .animate-radiant-reveal { transform: translateY(40px) scale(0.97); }
+        .is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--byto-orange-light); }
+        ::-webkit-scrollbar-thumb { background: var(--byto-orange); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--byto-orange-darker); }
+
+        #mobile-sidebar-overlay { transition: opacity 0.3s ease-in-out; }
+        #mobile-sidebar-content { transition: transform 0.3s ease-in-out; }
+
+        /* How it works - Design 10: Clean, bordered steps */
+        .how-it-works-d10 .step-item {
+            position: relative;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .how-it-works-d10 .step-item:last-child { border-bottom: none; }
+        .how-it-works-d10 .step-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+        .how-it-works-d10 .step-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--byto-orange);
+            background-color: var(--byto-orange-light);
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .how-it-works-d10 .step-content h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .how-it-works-d10 .step-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+        
+        /* Technology Showcase: Clean Grid */
+        .tech-grid-item-d10 {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .tech-grid-item-d10:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(var(--shadow-color-rgb), 0.08);
+            border-color: var(--byto-orange);
+        }
+        .tech-grid-item-d10 svg {
+            width: 44px; height: 44px; margin-bottom: 1.25rem; color: var(--byto-orange);
+            display: block; margin-left:auto; margin-right:auto;
+        }
+        /* Global Constellation Map - Placeholder styling */
+        .global-map-placeholder-d10 {
+            background-color: var(--bg-accent);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            height: 400px; /* Adjusted height */
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; opacity: 0.8; color: var(--text-secondary);
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+    <div class="custom-cursor-d10-dot"></div>
+    <div class="custom-cursor-d10-ring"></div>
+
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+        <div class="container mx-auto px-6 lg:px-10 flex items-center justify-between h-full">
+            <a href="#" class="logo-text">BYTO</a>
+
+            <nav class="hidden lg:flex items-center space-x-2">
+                <a href="#" class="active-link">Home</a>
+                <a href="#about">About</a>
+                <a href="#technology">Technology</a>
+                <a href="#solutions">Solutions</a>
+                <a href="#network">Network</a>
+                <a href="#support">Support</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center space-x-5">
+                <a href="#" class="text-base font-medium text-text-secondary hover:text-byto-orange">Login</a>
+                <a href="#tracking" class="btn btn-primary text-xs !py-3 !px-7">Track Shipment</a>
+            </div>
+
+            <div class="lg:hidden">
+                <button id="mobile-menu-button" aria-label="Open menu" class="text-text-primary hover:text-byto-orange focus:outline-none p-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-sidebar-overlay" class="fixed inset-0 z-30 bg-black bg-opacity-50 opacity-0 pointer-events-none lg:hidden backdrop-blur-sm"></div>
+    <div id="mobile-sidebar-content" class="fixed top-0 left-0 z-40 w-80 max-w-[calc(100%-4rem)] h-full bg-[var(--bg-primary)] shadow-2xl p-8 transform -translate-x-full lg:hidden border-r border-[var(--border-color)]">
+        <div class="flex items-center justify-between mb-10">
+            <a href="#" class="text-3xl font-extrabold byto-orange-text" style="font-family: 'Manrope', sans-serif;">BYTO</a>
+            <button id="close-sidebar-button" aria-label="Close menu" class="text-text-secondary hover:text-byto-orange p-2">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-4">
+            <a href="#" class="block py-3 px-4 rounded-md text-lg text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange transition-colors duration-200">Home</a>
+            <a href="#about" class="block py-3 px-4 rounded-md text-lg text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange transition-colors duration-200">About</a>
+            <a href="#technology" class="block py-3 px-4 rounded-md text-lg text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange transition-colors duration-200">Technology</a>
+            <a href="#solutions" class="block py-3 px-4 rounded-md text-lg text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange transition-colors duration-200">Solutions</a>
+            <a href="#network" class="block py-3 px-4 rounded-md text-lg text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange transition-colors duration-200">Network</a>
+            <a href="#support" class="block py-3 px-4 rounded-md text-lg text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange transition-colors duration-200">Support</a>
+            <a href="#" class="block py-3 px-4 rounded-md text-lg text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange transition-colors duration-200">My Profile</a>
+        </nav>
+        <div class="mt-12 pt-8 border-t border-[var(--border-color)] space-y-5">
+            <a href="#" class="block text-center text-lg text-byto-orange font-semibold hover:underline">Login / Sign Up</a>
+            <a href="#tracking" class="block text-center btn btn-primary w-full text-base">Track Shipment</a>
+        </div>
+    </div>
+
+    <main class="pt-[90px]">
+        <section class="hero-section-d10 animate-on-scroll animate-radiant-reveal">
+            <div id="hero-particles-js"></div>
+            <div class="container mx-auto px-6 lg:px-10 hero-content-d10">
+                <h1 class="hero-headline-d10">
+                    <span class="char" style="animation-delay: 0.1s">R</span><span class="char" style="animation-delay: 0.15s">a</span><span class="char" style="animation-delay: 0.2s">d</span><span class="char" style="animation-delay: 0.25s">i</span><span class="char" style="animation-delay: 0.3s">a</span><span class="char" style="animation-delay: 0.35s">n</span><span class="char" style="animation-delay: 0.4s">t</span> <span class="char byto-orange-text" style="animation-delay: 0.5s">L</span><span class="char byto-orange-text" style="animation-delay: 0.55s">o</span><span class="char byto-orange-text" style="animation-delay: 0.6s">g</span><span class="char byto-orange-text" style="animation-delay: 0.65s">i</span><span class="char byto-orange-text" style="animation-delay: 0.7s">s</span><span class="char byto-orange-text" style="animation-delay: 0.75s">t</span><span class="char byto-orange-text" style="animation-delay: 0.8s">i</span><span class="char byto-orange-text" style="animation-delay: 0.85s">c</span><span class="char byto-orange-text" style="animation-delay: 0.9s">s</span><span class="char byto-orange-text" style="animation-delay: 0.95s">.</span>
+                    <br>
+                    <span class="char" style="animation-delay: 1.0s">B</span><span class="char" style="animation-delay: 1.05s">r</span><span class="char" style="animation-delay: 1.1s">i</span><span class="char" style="animation-delay: 1.15s">l</span><span class="char" style="animation-delay: 1.2s">l</span><span class="char" style="animation-delay: 1.25s">i</span><span class="char" style="animation-delay: 1.3s">a</span><span class="char" style="animation-delay: 1.35s">n</span><span class="char" style="animation-delay: 1.4s">t</span><span class="char" style="animation-delay: 1.45s">l</span><span class="char" style="animation-delay: 1.5s">y</span> <span class="char" style="animation-delay: 1.55s">S</span><span class="char" style="animation-delay: 1.6s">i</span><span class="char" style="animation-delay: 1.65s">m</span><span class="char" style="animation-delay: 1.7s">p</span><span class="char" style="animation-delay: 1.75s">l</span><span class="char" style="animation-delay: 1.8s">e</span><span class="char" style="animation-delay: 1.85s">.</span>
+                </h1>
+                <p class="hero-subheadline-d10 animate-on-scroll animate-radiant-reveal" data-delay="1.9">
+                    BYTO illuminates your supply chain with intelligent, transparent, and dynamic logistics solutions, engineered for clarity and peak performance.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-5 sm:space-y-0 sm:space-x-6 animate-on-scroll animate-radiant-reveal" data-delay="2.1">
+                    <a href="#technology" class="btn btn-primary text-base">Uncover Our Tech</a>
+                    <a href="#contact" class="btn btn-secondary text-base">Get Your Quote</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 md:py-28 bg-[var(--bg-accent)]">
+            <div class="container mx-auto px-6 lg:px-10">
+                <div class="text-center animate-on-scroll animate-radiant-reveal">
+                    <h2 class="section-title-d10">The <span class="byto-orange-text">BYTO</span> Blueprint</h2>
+                    <p class="section-subtitle-d10">We are architects of efficient movement, building the future of logistics on pillars of innovation, transparency, and unwavering client dedication.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+                    <div class="card-design10 text-left animate-on-scroll animate-radiant-reveal" data-delay="0.2">
+                        <div class="card-design10-icon-wrapper">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-display font-bold mb-2 text-text-primary">Smart Platform</h3>
+                        <p class="text-text-secondary text-base leading-relaxed">Intuitive technology for seamless control and real-time shipment visibility.</p>
+                    </div>
+                    <div class="card-design10 text-left animate-on-scroll animate-radiant-reveal" data-delay="0.4">
+                        <div class="card-design10-icon-wrapper">
+                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-display font-bold mb-2 text-text-primary">Reliable Network</h3>
+                        <p class="text-text-secondary text-base leading-relaxed">A robust global infrastructure ensuring dependable and timely deliveries.</p>
+                    </div>
+                    <div class="card-design10 text-left animate-on-scroll animate-radiant-reveal" data-delay="0.6">
+                        <div class="card-design10-icon-wrapper">
+                           <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-display font-bold mb-2 text-text-primary">Transparent Value</h3>
+                        <p class="text-text-secondary text-base leading-relaxed">Clear, upfront pricing with no hidden costs, delivering exceptional value.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="technology" class="py-20 md:py-28 bg-[var(--bg-primary)]">
+             <div class="container mx-auto px-6 lg:px-10">
+                <div class="text-center animate-on-scroll animate-radiant-reveal">
+                    <h2 class="section-title-d10">Powered by <span class="byto-orange-text">Innovation</span></h2>
+                    <p class="section-subtitle-d10">Our technology stack is the engine of efficiency, driving smarter logistics solutions for your business.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="tech-grid-item-d10 animate-on-scroll animate-radiant-reveal" data-delay="0.1">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L1.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.25 7.5l.813 2.846a4.5 4.5 0 01-3.09 3.09L12.125 15l-2.846-.813a4.5 4.5 0 01-3.09-3.09L5.375 9.25l2.846.813a4.5 4.5 0 013.09 3.09L12.125 15l2.846-.813a4.5 4.5 0 013.09-3.09L18.25 7.5z"></path></svg>
+                        <h4 class="font-display text-xl font-semibold mb-1 text-text-primary">AI & Predictive Analytics</h4>
+                        <p class="text-sm text-text-secondary">Optimized routing and proactive risk management.</p>
+                    </div>
+                    <div class="tech-grid-item-d10 animate-on-scroll animate-radiant-reveal" data-delay="0.2">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.5 10.5H21M3 10.5H10.5M3 10.5C3 12.9853 3 14.228 3.40901 15.1111C3.75906 15.8687 4.38129 16.4909 5.13889 16.841C6.02204 17.25 7.26471 17.25 9.75 17.25M13.5 10.5C13.5 8.01472 13.5 6.77205 13.091 5.8889C12.7409 5.13131 12.1187 4.50907 11.3611 4.15902C10.478 3.75 9.23529 3.75 6.75 3.75M21 10.5C21 8.01472 21 6.77205 20.591 5.8889C20.2409 5.13131 19.6187 4.50907 18.8611 4.15902C17.978 3.75 16.7353 3.75 14.25 3.75M21 10.5C21 12.9853 21 14.228 20.591 15.1111C20.2409 15.8687 19.6187 16.4909 18.8611 16.841C17.978 17.25 16.7353 17.25 14.25 17.25M3 10.5H10.5M13.5 10.5H10.5"></path></svg>
+                        <h4 class="font-display text-xl font-semibold mb-1 text-text-primary">Secure Data Exchange</h4>
+                        <p class="text-sm text-text-secondary">Blockchain-enhanced security for all transactions.</p>
+                    </div>
+                    <div class="tech-grid-item-d10 animate-on-scroll animate-radiant-reveal" data-delay="0.3">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.5 6h9.75M10.5 6a2.25 2.25 0 11-4.5 0 .75.75 0 00-1.5 0 2.25 2.25 0 11-4.5 0M10.5 6L12 3.75M10.5 15h9.75M10.5 15a2.25 2.25 0 11-4.5 0 .75.75 0 00-1.5 0 2.25 2.25 0 11-4.5 0M10.5 15L12 12.75M10.5 15L12 17.25"></path></svg>
+                        <h4 class="font-display text-xl font-semibold mb-1 text-text-primary">Real-Time IoT Monitoring</h4>
+                        <p class="text-sm text-text-secondary">Live tracking of assets and environmental conditions.</p>
+                    </div>
+                    <div class="tech-grid-item-d10 animate-on-scroll animate-radiant-reveal" data-delay="0.4">
+                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path></svg>
+                        <h4 class="font-display text-xl font-semibold mb-1 text-text-primary">Automated Warehousing</h4>
+                        <p class="text-sm text-text-secondary">Robotics for efficient sortation and handling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="py-20 md:py-28 bg-[var(--bg-accent)] how-it-works-d10">
+            <div class="container mx-auto px-6 lg:px-10">
+                <div class="text-center animate-on-scroll animate-radiant-reveal">
+                    <h2 class="section-title-d10">The BYTO <span class="byto-orange-text">Journey</span></h2>
+                    <p class="section-subtitle-d10">Our refined process ensures your logistics are handled with clarity, precision, and efficiency at every turn.</p>
+                </div>
+                <div class="max-w-2xl mx-auto">
+                    <div class="step-item animate-on-scroll animate-radiant-reveal" data-delay="0.1">
+                        <div class="step-header">
+                            <div class="step-number">01</div>
+                            <h3 class="step-content">Define & Quote</h3>
+                        </div>
+                        <div class="step-content pl-[60px] sm:pl-[64px]">
+                            <p>Easily submit shipment details via our intuitive portal. Receive instant, transparent quotes tailored to your needs.</p>
+                        </div>
+                    </div>
+                    <div class="step-item animate-on-scroll animate-radiant-reveal" data-delay="0.2">
+                         <div class="step-header">
+                            <div class="step-number">02</div>
+                            <h3 class="step-content">Book & Orchestrate</h3>
+                        </div>
+                        <div class="step-content pl-[60px] sm:pl-[64px]">
+                            <p>Secure bookings with a streamlined process. Our platform manages documentation and orchestrates the logistics chain.</p>
+                        </div>
+                    </div>
+                    <div class="step-item animate-on-scroll animate-radiant-reveal" data-delay="0.3">
+                        <div class="step-header">
+                            <div class="step-number">03</div>
+                            <h3 class="step-content">Track & Monitor</h3>
+                        </div>
+                        <div class="step-content pl-[60px] sm:pl-[64px]">
+                            <p>Gain complete visibility with real-time tracking and proactive updates, ensuring you're always informed.</p>
+                        </div>
+                    </div>
+                     <div class="step-item animate-on-scroll animate-radiant-reveal" data-delay="0.4">
+                         <div class="step-header">
+                            <div class="step-number">04</div>
+                            <h3 class="step-content">Deliver & Analyze</h3>
+                        </div>
+                        <div class="step-content pl-[60px] sm:pl-[64px]">
+                            <p>Confirm successful delivery and access comprehensive analytics to optimize future logistics strategies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions" class="py-20 md:py-28 bg-[var(--bg-primary)]">
+            <div class="container mx-auto px-6 lg:px-10">
+                <div class="text-center animate-on-scroll animate-radiant-reveal">
+                    <h2 class="section-title-d10">Tailored <span class="byto-orange-text">Logistics</span>, Universal Success</h2>
+                    <p class="section-subtitle-d10">BYTO crafts bespoke solutions for diverse needs, ensuring optimal performance for both shippers and logistics partners.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+                    <div class="card-design10 p-0 overflow-hidden group animate-on-scroll animate-radiant-reveal" data-delay="0.2">
+                        <div class="h-72 bg-cover bg-center transition-transform duration-500 ease-in-out group-hover:scale-105" style="background-image: url('https://placehold.co/600x450/ffedd5/2c3033?text=Enterprise+Solutions');"></div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-display font-bold mb-3 text-text-primary">For Enterprise Shippers</h3>
+                            <p class="text-text-secondary mb-6 text-base leading-relaxed">Navigate global complexities with BYTO's end-to-end solutions. From intelligent freight management to optimized last-mile delivery, we provide the tools for superior supply chain control and efficiency.</p>
+                            <a href="#solutions-detail" class="btn btn-secondary text-sm">Discover Enterprise Solutions</a>
+                        </div>
+                    </div>
+                    <div class="card-design10 p-0 overflow-hidden group animate-on-scroll animate-radiant-reveal" data-delay="0.4">
+                        <div class="h-72 bg-cover bg-center transition-transform duration-500 ease-in-out group-hover:scale-105" style="background-image: url('https://placehold.co/600x450/ff914d/ffffff?text=Partner+Advantage');"></div>
+                         <div class="p-8">
+                            <h3 class="text-2xl font-display font-bold mb-3 text-text-primary">For Logistics Partners</h3>
+                            <p class="text-text-secondary mb-6 text-base leading-relaxed">Elevate your operations by joining the BYTO network. Gain access to a wider market, leverage our advanced platform, and benefit from a collaborative ecosystem designed for mutual growth and success.</p>
+                            <a href="#partner-registration" class="btn btn-primary text-sm">Explore Partnership Benefits</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="network" class="py-20 md:py-28 bg-[var(--bg-accent)]">
+            <div class="container mx-auto px-6 lg:px-10">
+                <div class="text-center animate-on-scroll animate-radiant-reveal">
+                    <h2 class="section-title-d10">Our <span class="byto-orange-text">Global</span> Reach</h2>
+                    <p class="section-subtitle-d10">BYTO's intelligent network connects continents, ensuring your shipments move seamlessly across our optimized global pathways.</p>
+                </div>
+                <div class="global-map-placeholder-d10 animate-on-scroll animate-radiant-reveal" data-delay="0.2">
+                    <p>Placeholder: Interactive Global Network Map <br> (Visualizing BYTO's reach, key hubs, and efficient routes)</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="testimonials" class="py-20 md:py-28 bg-[var(--bg-primary)]">
+            <div class="container mx-auto px-6 lg:px-10">
+                <div class="text-center animate-on-scroll animate-radiant-reveal">
+                    <h2 class="section-title-d10">Voices of <span class="byto-orange-text">Satisfaction</span></h2>
+                    <p class="section-subtitle-d10">Discover how BYTO is making a tangible difference for businesses and partners worldwide.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+                    <div class="card-design10 p-8 animate-on-scroll animate-radiant-reveal" data-delay="0.2">
+                        <img src="https://placehold.co/60x60/ffe0cc/2c3033?text=LS" alt="Liam Stone" class="w-14 h-14 rounded-full mb-5 border-2 border-[var(--border-color)]">
+                        <p class="text-lg text-text-secondary italic mb-5 leading-relaxed">"BYTO's platform is incredibly intuitive, and their commitment to transparent pricing has been a breath of fresh air. Our shipping has never been smoother."</p>
+                        <div>
+                            <p class="font-display font-semibold text-lg text-text-primary">Liam Stone</p>
+                            <p class="text-sm byto-orange-text">Operations Manager, Element Goods</p>
+                        </div>
+                    </div>
+                     <div class="card-design10 p-8 animate-on-scroll animate-radiant-reveal" data-delay="0.4">
+                        <img src="https://placehold.co/60x60/ffe0cc/2c3033?text=AC" alt="Aisha Chen" class="w-14 h-14 rounded-full mb-5 border-2 border-[var(--border-color)]">
+                        <p class="text-lg text-text-secondary italic mb-5 leading-relaxed">"Partnering with BYTO expanded our reach and provided us with the technological edge we needed. Their support team is always responsive and helpful."</p>
+                        <div>
+                            <p class="font-display font-semibold text-lg text-text-primary">Aisha Chen</p>
+                            <p class="text-sm byto-orange-text">Director, Swift Cargo Solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 md:py-32 bg-byto-orange text-white animate-on-scroll animate-radiant-reveal">
+            <div class="container mx-auto px-6 lg:px-10 text-center">
+                <h2 class="text-4xl md:text-5xl font-black mb-6 leading-tight font-display">Ready to Optimize Your Logistics?</h2>
+                <p class="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto mb-10 leading-relaxed">Connect with BYTO today and let our experts tailor a solution that drives efficiency and growth for your business.</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-5 sm:space-y-0 sm:space-x-6">
+                    <a href="#contact" class="btn btn-white-solid text-base !py-4 !px-10">Request Consultation</a>
+                    <a href="#tracking" class="btn btn-white-outline text-base !py-3.5 !px-10">Track Your Shipment</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="support" class="bg-[var(--text-primary)] text-[#a0aec0] pt-20 pb-10">
+        <div class="container mx-auto px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <h3 class="text-3xl font-black text-white mb-5 font-display">BYTO</h3>
+                    <p class="text-sm mb-5 leading-relaxed opacity-70">Engineering efficient and reliable logistics for a connected world. Your success, our commitment.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-5 font-display">Company</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#about" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">About BYTO</a></li>
+                        <li><a href="#" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">Press Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-5 font-display">Services</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#solutions" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">For Shippers</a></li>
+                        <li><a href="#partners" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">For Partners</a></li>
+                        <li><a href="#technology" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">Our Technology</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="text-lg font-semibold text-white mb-5 font-display">Support</h4>
+                     <ul class="space-y-2.5">
+                        <li><a href="#contact" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">Help & FAQ</a></li>
+                        <li><a href="#" class="text-sm opacity-70 hover:opacity-100 hover:text-byto-orange transition-colors">System Status</a></li>
+                    </ul>
+                     <div class="flex space-x-4 mt-5">
+                        <a href="#" aria-label="BYTO on Facebook" class="text-gray-500 hover:text-byto-orange transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                        <a href="#" aria-label="BYTO on Twitter" class="text-gray-500 hover:text-byto-orange transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
+                        <a href="#" aria-label="BYTO on LinkedIn" class="text-gray-500 hover:text-byto-orange transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" /></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-10 mt-8 text-center text-sm opacity-60">
+                <p>&copy; <span id="currentYear"></span> BYTO Logistics International. All Rights Reserved. Efficiency in Motion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeSidebarButton = document.getElementById('close-sidebar-button');
+        const mobileSidebarOverlay = document.getElementById('mobile-sidebar-overlay');
+        const mobileSidebarContent = document.getElementById('mobile-sidebar-content');
+        const mainHeader = document.getElementById('main-header');
+        const initialHeaderHeight = 85; 
+        const scrolledHeaderHeight = 70;
+        const customCursorDot = document.querySelector('.custom-cursor-d10-dot'); // Ensure class matches if changed
+        const customCursorRing = document.querySelector('.custom-cursor-d10-ring'); // Ensure class matches if changed
+
+        // Custom Cursor Logic
+        if (customCursorDot && customCursorRing) {
+            document.addEventListener('mousemove', (e) => {
+                customCursorDot.style.left = e.clientX + 'px';
+                customCursorDot.style.top = e.clientY + 'px';
+                customCursorRing.style.left = e.clientX + 'px';
+                customCursorRing.style.top = e.clientY + 'px';
+            });
+            document.querySelectorAll('a, button, input[type="submit"], .card-design10, .tech-grid-item-d10').forEach(el => { // Updated card class
+                el.addEventListener('mouseenter', () => { customCursorDot.classList.add('pointer'); customCursorRing.classList.add('pointer'); });
+                el.addEventListener('mouseleave', () => { customCursorDot.classList.remove('pointer'); customCursorRing.classList.remove('pointer'); });
+            });
+            document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, li').forEach(el => {
+                el.addEventListener('mouseenter', () => { if(!el.closest('a') && !el.closest('button')) {customCursorDot.classList.add('text-hover'); customCursorRing.classList.add('text-hover');} });
+                el.addEventListener('mouseleave', () => {customCursorDot.classList.remove('text-hover'); customCursorRing.classList.remove('text-hover');});
+            });
+        }
+
+        function openSidebar() { 
+            mobileSidebarOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            mobileSidebarOverlay.classList.add('opacity-100');
+            mobileSidebarContent.classList.remove('-translate-x-full');
+            mobileSidebarContent.classList.add('translate-x-0');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeSidebar() {
+            mobileSidebarOverlay.classList.remove('opacity-100');
+            mobileSidebarOverlay.classList.add('opacity-0', 'pointer-events-none');
+            mobileSidebarContent.classList.remove('translate-x-0');
+            mobileSidebarContent.classList.add('-translate-x-full');
+            document.body.style.overflow = '';
+        }
+        if (mobileMenuButton) mobileMenuButton.addEventListener('click', openSidebar);
+        if (closeSidebarButton) closeSidebarButton.addEventListener('click', closeSidebar);
+        if (mobileSidebarOverlay) mobileSidebarOverlay.addEventListener('click', closeSidebar);
+        const sidebarLinks = mobileSidebarContent.querySelectorAll('nav a');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (link.getAttribute('href').startsWith('#')) setTimeout(closeSidebar, 50);
+                else closeSidebar();
+            });
+        });
+        
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > 50) mainHeader.classList.add('header-scrolled');
+            else mainHeader.classList.remove('header-scrolled');
+            if (scrollTop > lastScrollTop && scrollTop > initialHeaderHeight * 1.2) mainHeader.classList.add('header-hidden');
+            else mainHeader.classList.remove('header-hidden');
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        }, false);
+        
+        function getCurrentHeaderHeight() {
+            if(mainHeader.classList.contains('header-hidden') && window.scrollY > initialHeaderHeight * 1.2) return 0;
+            return mainHeader.classList.contains('header-scrolled') ? scrolledHeaderHeight : initialHeaderHeight;
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href === '#home') { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+                const targetId = href.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    e.preventDefault(); mainHeader.classList.remove('header-hidden');
+                    requestAnimationFrame(() => {
+                        const headerOffset = getCurrentHeaderHeight();
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+                    });
+                }
+            });
+        });
+        
+        function updateActiveLinks() {
+            let currentSectionId = 'home';
+            const headerHeight = getCurrentHeaderHeight();
+            const scrollPosition = window.pageYOffset;
+            document.querySelectorAll('main section[id]').forEach(section => {
+                const sectionElement = document.getElementById(section.getAttribute('id'));
+                if (sectionElement) {
+                    const sectionTop = sectionElement.offsetTop - headerHeight - Math.max(150, window.innerHeight * 0.3);
+                    if (scrollPosition >= sectionTop) currentSectionId = section.getAttribute('id');
+                }
+            });
+            if (scrollPosition < (document.querySelector('main section[id]')?.offsetTop - headerHeight - 150 || 250)) currentSectionId = 'home';
+            document.querySelectorAll('#main-header nav a').forEach(link => {
+                link.classList.remove('active-link');
+                const linkHref = link.getAttribute('href');
+                if (((linkHref === '#' || linkHref === '#home') && currentSectionId === 'home') || linkHref === `#${currentSectionId}`) link.classList.add('active-link');
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveLinks);
+        window.addEventListener('load', () => {
+            if (window.scrollY > 50) mainHeader.classList.add('header-scrolled');
+            else mainHeader.classList.remove('header-scrolled');
+            updateActiveLinks();
+            if (window.location.hash && window.location.hash !== '#') {
+                setTimeout(() => {
+                    const targetElement = document.getElementById(window.location.hash.substring(1));
+                    if (targetElement) {
+                        mainHeader.classList.remove('header-hidden');
+                        requestAnimationFrame(() => {
+                            const headerOffset = getCurrentHeaderHeight();
+                            const elementPosition = targetElement.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                            window.scrollTo({ top: offsetPosition, behavior: "auto" });
+                        });
+                    }
+                }, 200);
+            } else if (window.location.hash === '#') window.scrollTo({ top: 0, behavior: "auto" });
+        });
+        
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.dataset.delay ? parseFloat(entry.target.dataset.delay) * 1000 : 0;
+                    setTimeout(() => entry.target.classList.add('is-visible'), delay);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        animatedElements.forEach(el => {
+            // Ensure a default animation class if none of the specific ones are present
+            if (!el.classList.contains('animate-radiant-reveal') && !el.classList.contains('animate-fade-in-up-d9') /* add other specific animation classes here if any */ ) {
+                 el.classList.add('animate-radiant-reveal'); // Default to radiant reveal
+            }
+            observer.observe(el);
+        });
+
+        // Hero Text Animation
+        document.querySelectorAll('.hero-headline-d10 .char').forEach((char, index) => {
+            char.style.animationDelay = `${0.1 + index * 0.03}s`;
+        });
+
+        // particles.js config for Hero (Orange & White/Light Gray Theme)
+        if (document.getElementById('hero-particles-js')) {
+            particlesJS('hero-particles-js', {
+                "particles": {
+                    "number": { "value": 80, "density": { "enable": true, "value_area": 900 } },
+                    "color": { "value": ["#ff914d", "#ffa94d", "#e67e45", "#ffe0cc"] }, // Shades of Orange and Light Peach
+                    "shape": { "type": "circle", "stroke": { "width": 0, "color": "#000000" } },
+                    "opacity": { "value": 0.6, "random": true, "anim": { "enable": true, "speed": 0.7, "opacity_min": 0.1, "sync": false } },
+                    "size": { "value": 3.5, "random": true, "anim": { "enable": false } },
+                    "line_linked": { "enable": true, "distance": 130, "color": "#ff914d", "opacity": 0.25, "width": 1 },
+                    "move": { "enable": true, "speed": 1.8, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": false }, "resize": true }, // repulse on hover
+                    "modes": { "repulse": { "distance": 80, "duration": 0.4 } }
+                },
+                "retina_detect": true
+            });
+        }
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

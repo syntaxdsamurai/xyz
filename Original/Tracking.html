@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track Your Shipment - BYTO</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+      type="module"
+    ></script>
+    <style>
+      /* --- CSS Variables --- */
+      :root {
+        --byto-primary: #ff914d;
+        --byto-primary-light: #ffa46f;
+        --byto-primary-dark: #e67e3c;
+        --byto-background-start: #fffaf5;
+        --byto-background-end: #fff1d5;
+        --byto-card-background: #ffffff;
+        --byto-text-primary: #333333;
+        --byto-text-secondary: #555555;
+        --byto-text-placeholder: #999999;
+        --byto-text-on-primary: #ffffff;
+        --byto-border-light: #f0f0f0;
+        --byto-border-medium: #e0e0e0;
+        --byto-error: #dc3545;
+        --byto-success: #28a745;
+        --byto-font-family: "Poppins", sans-serif;
+        --byto-focus-shadow-color: rgba(255, 145, 77, 0.25);
+        --byto-card-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        --byto-button-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --byto-border-radius: 8px;
+        --byto-border-radius-large: 12px;
+        --transition-speed: 0.2s;
+        --transition-speed-medium: 0.25s;
+        --transition-speed-slow: 0.3s;
+        --easing-function: ease-in-out;
+      }
+
+      /* --- Global Resets & Base Styles --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--byto-font-family);
+        background-color: var(--byto-background-start);
+        color: var(--byto-text-primary);
+        line-height: 1.6;
+      }
+      .page-wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+
+      /* --- Search Section Styles --- */
+      .search-section {
+        padding: 2.5rem;
+        background: linear-gradient(
+          to bottom,
+          var(--byto-card-background),
+          #fff
+        );
+        text-align: center;
+        border-radius: var(--byto-border-radius-large);
+        margin-bottom: 2.5rem;
+        box-shadow: var(--byto-card-shadow);
+      }
+      .search-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--byto-text-primary);
+        margin-bottom: 1.5rem;
+      }
+      .search-bar-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+        max-width: 650px;
+        margin: 0 auto 1rem auto;
+        position: relative; /* For absolute positioning of the icon */
+      }
+      .search-icon {
+        position: absolute;
+        left: 18px; /* Default horizontal position */
+        top: 50%; /* Default vertical position (for single-line wrapper) */
+        transform: translateY(-50%); /* Vertical centering */
+        color: var(--byto-primary);
+        font-size: 1.2rem;
+        z-index: 2; /* Ensure icon is above input field if any overlap issues */
+      }
+      .search-input {
+        flex-grow: 1;
+        height: 52px;
+        padding: 10px 20px 10px 50px; /* Default left padding for icon */
+        font-size: 1.05rem;
+        font-family: var(--byto-font-family);
+        border: 1px solid var(--byto-border-medium);
+        border-radius: var(--byto-border-radius);
+        background-color: var(--byto-card-background);
+        transition: border-color var(--transition-speed),
+          box-shadow var(--transition-speed);
+      }
+      .search-input::placeholder {
+        color: var(--byto-text-placeholder);
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: var(--byto-primary);
+        box-shadow: 0 0 0 3px var(--byto-focus-shadow-color);
+      }
+      .search-button {
+        height: 52px;
+        background-color: var(--byto-primary);
+        color: var(--byto-text-on-primary);
+        border: none;
+        padding: 0 2rem;
+        border-radius: var(--byto-border-radius);
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color var(--transition-speed),
+          transform var(--transition-speed) ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .search-button .spinner {
+        display: none;
+      }
+      .search-button.loading .spinner {
+        display: inline-block;
+      }
+      .search-button.loading .button-text {
+        display: none;
+      }
+      .search-button:hover {
+        background-color: var(--byto-primary-light);
+        transform: scale(1.03);
+      }
+      .search-button:active {
+        transform: scale(0.97);
+      }
+      .search-error-message {
+        display: none;
+        margin-top: 1rem;
+        color: var(--byto-error);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .search-error-message a {
+        color: var(--byto-primary);
+        text-decoration: underline;
+        font-weight: 500;
+        margin-left: 5px;
+      }
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: var(--byto-text-on-primary);
+        animation: spin 1s ease-in-out infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* --- Initial Content Sections (Before Search) --- */
+      #initialContentContainer {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+        animation: fadeInInitial 0.6s ease-out;
+      }
+      @keyframes fadeInInitial {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .info-card {
+        background-color: var(--byto-card-background);
+        padding: 1.8rem;
+        border-radius: var(--byto-border-radius-large);
+        box-shadow: var(--byto-card-shadow);
+      }
+      .info-card h3 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--byto-text-primary);
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--byto-border-light);
+        padding-bottom: 0.6rem;
+      }
+
+      /* "How it Works" Section */
+      .how-it-works-steps {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .how-it-works-steps li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+      .how-it-works-steps li:last-child {
+        margin-bottom: 0;
+      }
+      .how-it-works-steps .step-number {
+        flex-shrink: 0;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background-color: var(--byto-primary-light);
+        color: var(--byto-text-on-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .how-it-works-steps .step-text h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      .how-it-works-steps .step-text p {
+        font-size: 0.9rem;
+        color: var(--byto-text-secondary);
+        line-height: 1.5;
+      }
+
+      /* "Download App" Section */
+      .download-app p {
+        font-size: 0.95rem;
+        color: var(--byto-text-secondary);
+        margin-bottom: 1.5rem;
+      }
+      .app-store-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .app-store-buttons img {
+        height: 45px;
+        cursor: pointer;
+        transition: transform var(--transition-speed);
+      }
+      .app-store-buttons img:hover {
+        transform: scale(1.05);
+      }
+
+      /* FAQ Section */
+      .faq-accordion .faq-item {
+        margin-bottom: 0.8rem;
+        border-bottom: 1px solid var(--byto-border-light);
+      }
+      .faq-accordion .faq-item:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+      }
+      .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        background: none;
+        border: none;
+        text-align: left;
+        padding: 0.8rem 0;
+        cursor: pointer;
+        font-family: var(--byto-font-family);
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--byto-text-primary);
+      }
+      .faq-question .icon {
+        font-size: 0.8rem;
+        transition: transform var(--transition-speed);
+      }
+      .faq-question.active .icon {
+        transform: rotate(180deg);
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        font-size: 0.9rem;
+        color: var(--byto-text-secondary);
+        line-height: 1.6;
+      }
+      .faq-answer p {
+        padding: 0.5rem 0 1rem 0;
+        margin: 0;
+        color: var(--byto-text-secondary);
+      }
+      .faq-answer.show {
+        /* JS sets max-height and padding */
+      }
+
+      /* --- Tracking Results Container (Hidden initially) --- */
+      .tracking-results {
+        display: none;
+        animation: fadeInResults 0.5s ease-in-out;
+      }
+      @keyframes fadeInResults {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* --- Current Summary Section --- */
+      .current-summary-section {
+        background-color: var(--byto-card-background);
+        padding: 2rem 2.5rem;
+        border-radius: var(--byto-border-radius-large);
+        box-shadow: var(--byto-card-shadow);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+      .status-animation {
+        flex-shrink: 0;
+        width: 100px;
+        height: 100px;
+        display: none;
+      }
+      .status-animation.visible {
+        display: block;
+      }
+      .status-animation dotlottie-player {
+        width: 100% !important;
+        height: 100% !important;
+      }
+      .summary-details {
+        flex-grow: 1;
+      }
+      .summary-details h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--byto-primary);
+        margin-bottom: 0.5rem;
+      }
+      .summary-details p {
+        font-size: 1rem;
+        color: var(--byto-text-secondary);
+        margin-bottom: 1rem;
+      }
+      .summary-eta {
+        border-top: 1px solid var(--byto-border-light);
+        padding-top: 1rem;
+      }
+      .summary-eta h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--byto-text-primary);
+        margin-bottom: 0.25rem;
+      }
+      .summary-eta p {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--byto-text-secondary);
+        margin: 0;
+      }
+      .summary-eta p.warning {
+        color: var(--byto-error);
+        font-weight: 600;
+      }
+      .summary-eta p.delivered {
+        color: var(--byto-success);
+        font-weight: 600;
+      }
+      .summary-eta i {
+        margin-right: 6px;
+      }
+
+      /* --- Timeline & Details Section --- */
+      .timeline-details-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2.5rem;
+        margin-bottom: 2rem;
+      }
+      .timeline-container {
+        background-color: var(--byto-card-background);
+        padding: 2.5rem;
+        border-radius: var(--byto-border-radius-large);
+        box-shadow: var(--byto-card-shadow);
+      }
+      .timeline-container h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        color: var(--byto-text-primary);
+        border-bottom: 1px solid var(--byto-border-light);
+        padding-bottom: 0.75rem;
+      }
+      .timeline-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        position: relative;
+      }
+      .timeline-list::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 17px;
+        width: 4px;
+        background: linear-gradient(
+          to bottom,
+          var(--byto-success),
+          var(--byto-success) var(--line-progress, 0%),
+          var(--byto-border-light) var(--line-progress, 0%),
+          var(--byto-border-light)
+        );
+        z-index: 1;
+        border-radius: 2px;
+      }
+      .timeline-item {
+        margin-bottom: 2rem;
+        position: relative;
+        padding-left: 55px;
+      }
+      .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+      .timeline-icon-wrapper {
+        position: absolute;
+        left: 0px;
+        top: 0px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background-color: var(--byto-card-background);
+        border: 3px solid var(--byto-border-medium);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        transition: border-color var(--transition-speed),
+          color var(--transition-speed);
+      }
+      .timeline-item.completed .timeline-icon-wrapper {
+        border-color: var(--byto-success);
+        color: var(--byto-success);
+        background-color: #e8f5e9;
+      }
+      .timeline-item.current .timeline-icon-wrapper {
+        border-color: var(--byto-primary);
+        color: var(--byto-primary);
+        background-color: var(--byto-background-start);
+        box-shadow: 0 0 10px rgba(255, 145, 77, 0.3);
+        animation: pulseDot 1.8s infinite ease-out;
+      }
+      .timeline-item.pending .timeline-icon-wrapper {
+        border-color: var(--byto-border-light);
+        background-color: #f8f9fa;
+        color: var(--byto-text-placeholder);
+      }
+      @keyframes pulseDot {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 145, 77, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(255, 145, 77, 0);
+        }
+      }
+      .timeline-content h4 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        color: var(--byto-text-primary);
+      }
+      .timeline-item.pending .timeline-content h4 {
+        color: var(--byto-text-secondary);
+      }
+      .timeline-content p {
+        font-size: 0.9rem;
+        color: var(--byto-text-secondary);
+        margin: 0 0 0.4rem 0;
+        line-height: 1.5;
+      }
+      .timeline-content time {
+        font-size: 0.8rem;
+        color: var(--byto-text-placeholder);
+        font-weight: 500;
+        display: block;
+      }
+
+      /* Details Info Styles (Shipment Details Card) */
+      .details-info-container {
+        background-color: var(--byto-card-background);
+        padding: 2.5rem;
+        border-radius: var(--byto-border-radius-large);
+        box-shadow: var(--byto-card-shadow);
+      }
+      .details-info-container h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        color: var(--byto-text-primary);
+        border-bottom: 1px solid var(--byto-border-light);
+        padding-bottom: 0.75rem;
+      }
+      .details-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .details-list li {
+        margin-bottom: 1.2rem;
+        font-size: 0.95rem;
+        color: var(--byto-text-secondary);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--byto-border-light);
+      }
+      .details-list li:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+      }
+      .details-list strong {
+        color: var(--byto-text-primary);
+        font-weight: 500;
+        display: block;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+      .details-list .value {
+        text-align: left;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 500;
+      }
+      .copy-button {
+        background: none;
+        border: none;
+        color: var(--byto-primary);
+        cursor: pointer;
+        font-size: 1rem;
+        margin-left: 10px;
+        padding: 2px;
+        transition: color var(--transition-speed);
+        flex-shrink: 0;
+      }
+      .copy-button:hover {
+        color: var(--byto-primary-dark);
+      }
+      .share-button-container {
+        margin-top: 2rem;
+        text-align: center;
+      }
+      .share-button {
+        background-color: transparent;
+        border: 1px solid var(--byto-primary);
+        color: var(--byto-primary);
+        padding: 0.7rem 1.5rem;
+        border-radius: var(--byto-border-radius);
+        font-weight: 500;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: background-color var(--transition-speed),
+          color var(--transition-speed);
+      }
+      .share-button i {
+        margin-right: 6px;
+      }
+      .share-button:hover {
+        background-color: var(--byto-primary-light);
+        color: var(--byto-text-on-primary);
+        border-color: var(--byto-primary-light);
+      }
+
+      /* Share Modal Styles */
+      .modal {
+        display: none;
+        opacity: 0;
+        position: fixed;
+        z-index: 1050;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(30, 30, 30, 0.7);
+        justify-content: center;
+        align-items: center;
+        transition: opacity var(--transition-speed-medium)
+          var(--easing-function);
+      }
+      .modal.show {
+        display: flex;
+        opacity: 1;
+      }
+      .modal-content {
+        background-color: var(--byto-card-background);
+        padding: 2rem;
+        border-radius: var(--byto-border-radius-large);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        width: 90%;
+        max-width: 500px;
+        text-align: left;
+        position: relative;
+        animation: zoomInModal var(--transition-speed-medium)
+          var(--easing-function);
+      }
+      @keyframes zoomInModal {
+        from {
+          transform: scale(0.9) translateY(10px);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: var(--byto-text-placeholder);
+        background: transparent;
+        border: none;
+        padding: 0.25rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: color var(--transition-speed-medium) var(--easing-function),
+          transform var(--transition-speed-medium) var(--easing-function);
+      }
+      .modal-close:hover,
+      .modal-close:focus {
+        outline: none;
+        color: var(--byto-text-primary);
+        transform: rotate(90deg) scale(1.1);
+      }
+      .modal-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: var(--byto-text-primary);
+        text-align: center;
+      }
+      .share-options label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+      .share-options input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--byto-border-medium);
+        border-radius: var(--byto-border-radius);
+        margin-bottom: 1rem;
+        font-family: var(--byto-font-family);
+        font-size: 0.9rem;
+      }
+      .share-link-section {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--byto-border-light);
+      }
+      .share-link-section input#shareableLink {
+        background-color: var(--byto-border-light);
+        cursor: default;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--byto-border-medium);
+        border-radius: var(--byto-border-radius);
+        font-family: var(--byto-font-family);
+        font-size: 0.9rem;
+      }
+      .share-link-section .copy-button {
+        margin-left: 0.5rem;
+        width: auto;
+        padding: 10px 15px;
+        background-color: var(--byto-primary-light);
+        border-radius: var(--byto-border-radius);
+        color: var(--byto-text-on-primary);
+        height: auto;
+      }
+      .share-link-section .copy-button:hover {
+        background-color: var(--byto-primary);
+      }
+      .share-security-note {
+        font-size: 0.75rem;
+        color: var(--byto-text-placeholder);
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      /* Support Shortcut Section */
+      .support-shortcut {
+        text-align: center;
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background-color: var(--byto-card-background);
+        border-radius: var(--byto-border-radius-large);
+        box-shadow: var(--byto-card-shadow);
+      }
+      .support-button {
+        background-color: transparent;
+        border: 1px solid var(--byto-primary);
+        color: var(--byto-primary);
+        padding: 0.7rem 1.8rem;
+        border-radius: var(--byto-border-radius);
+        font-weight: 500;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: background-color var(--transition-speed),
+          color var(--transition-speed);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .support-button:hover {
+        background-color: var(--byto-primary-light);
+        color: var(--byto-text-on-primary);
+        border-color: var(--byto-primary-light);
+      }
+      .faq-link {
+        display: block;
+        margin-top: 1rem;
+        color: var(--byto-primary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .faq-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Toast Notifications */
+      .toast {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        background-color: var(--byto-card-background);
+        padding: 0.8rem 1.25rem;
+        border-radius: var(--byto-border-radius);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        z-index: 2000;
+        border-left: 5px solid;
+        animation: slideInToast var(--transition-speed-slow)
+            cubic-bezier(0.25, 0.46, 0.45, 0.94),
+          fadeOutToast var(--transition-speed-slow) 2.6s
+            cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+        max-width: 350px;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        opacity: 0;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+      .toast.success {
+        border-left-color: var(--byto-success);
+      }
+      .toast.error {
+        border-left-color: var(--byto-error);
+      }
+      .toast.info {
+        border-left-color: #17a2b8;
+      }
+      .toast-message {
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--byto-text-primary);
+      }
+      @keyframes slideInToast {
+        from {
+          transform: translateX(110%) scale(0.9);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeOutToast {
+        0% {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+        80% {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(110%) scale(0.9);
+        }
+      }
+
+      /* --- Responsive Styles --- */
+      /* Tablet Styles */
+      @media (max-width: 992px) {
+        .page-wrapper {
+          padding: 1.5rem 1rem;
+        }
+        .current-summary-section {
+          flex-direction: column;
+          text-align: center;
+          gap: 1rem;
+          padding: 1.5rem;
+        }
+        .status-animation {
+          width: 100px;
+          height: 100px;
+          margin-bottom: 0.5rem;
+        }
+        .summary-details h2 {
+          font-size: 1.3rem;
+        }
+        .timeline-details-layout {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .timeline-container,
+        .details-info-container {
+          padding: 2rem;
+        }
+        .timeline-container h3,
+        .details-info-container h3 {
+          font-size: 1.25rem;
+        }
+        #initialContentContainer {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Mobile Styles */
+      @media (max-width: 767px) {
+        .page-wrapper {
+          padding: 1rem;
+        }
+        .search-section {
+          padding: 1.5rem 1rem;
+        }
+        .search-title {
+          font-size: 1.5rem;
+          margin-bottom: 1rem;
+        }
+        .search-bar-wrapper {
+          flex-direction: column;
+          gap: 0.8rem;
+        }
+        .search-input {
+          width: 100%;
+          height: 48px; /* Mobile input height */
+          font-size: 1rem;
+          padding-left: 45px; /* Space for icon */
+        }
+        .search-icon {
+          /* Overrides for mobile icon positioning */
+          left: 18px; /* Adjusted from 15px to move slightly right, matches desktop base */
+          top: 24px; /* Vertically center with the 48px input field. (48px / 2 = 24px) */
+          /* transform: translateY(-50%) is inherited from base .search-icon style */
+        }
+        .search-button {
+          width: 100%;
+          height: 48px;
+          padding: 0.8rem 1rem;
+          font-size: 0.95rem;
+        }
+        .current-summary-section {
+          padding: 1.5rem;
+          gap: 0.5rem;
+        }
+        .status-animation {
+          width: 80px;
+          height: 80px;
+        }
+        .summary-details h2 {
+          font-size: 1.2rem;
+        }
+        .summary-details p {
+          font-size: 0.9rem;
+        }
+        .summary-eta h3 {
+          font-size: 0.9rem;
+        }
+        .summary-eta p {
+          font-size: 1rem;
+        }
+        .timeline-details-layout {
+          gap: 1.5rem;
+        }
+        .timeline-container,
+        .details-info-container {
+          padding: 1.5rem;
+        }
+        .timeline-container h3,
+        .details-info-container h3 {
+          font-size: 1.15rem;
+        }
+        .timeline-list {
+          padding-left: 10px;
+        }
+        .timeline-item {
+          padding-left: 45px;
+          margin-bottom: 1.8rem;
+        }
+        .timeline-icon-wrapper {
+          left: 0px;
+          width: 32px;
+          height: 32px;
+          font-size: 0.9rem;
+        }
+        .timeline-content h4 {
+          font-size: 0.95rem;
+        }
+        .timeline-content p {
+          font-size: 0.85rem;
+        }
+        .timeline-content time {
+          font-size: 0.75rem;
+        }
+        .details-list li {
+          font-size: 0.9rem;
+          padding-bottom: 0.8rem;
+          margin-bottom: 0.8rem;
+        }
+        .details-list strong {
+          font-size: 0.8rem;
+        }
+        .details-list .value {
+          flex-wrap: wrap;
+        }
+        .copy-button {
+          margin-left: 0;
+          margin-top: 5px;
+        }
+        .modal-content {
+          width: calc(100% - 2rem);
+          margin: 1rem;
+          padding: 1.5rem;
+        }
+        .toast {
+          left: 1rem;
+          right: 1rem;
+          bottom: 1rem;
+          width: auto;
+          max-width: calc(100% - 2rem);
+        }
+      }
+
+      /* Screen Reader Only Text */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+  <header id="main-header" class="sticky top-0 z-50 bg-transparent" style="height: 75px;">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <a href="#" class="text-3xl font-bold byto-orange-text" style="font-family: 'Poppins', sans-serif; font-weight: 800;">BYTO</a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="#" class="text-base text-text-primary hover:text-byto-orange active-link">Home</a>
+                <a href="#solutions" class="text-base text-text-primary hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="text-base text-text-primary hover:text-byto-orange">About BYTO</a>
+                <a href="regpage.html" class="text-base text-text-primary hover:text-byto-orange">For Partners</a>
+                <a href="ContactUs.html" class="text-base text-text-primary hover:text-byto-orange">Support</a>
+            </nav>
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="SignUp.html" class="text-base text-text-primary hover:text-byto-orange">Login</a>
+                <a href="Tracking.html" class="btn btn-primary text-sm">Track Shipment</a>
+            </div>
+            <div class="lg:hidden">
+                <button id="mobile-menu-button" aria-label="Open menu" class="text-text-primary hover:text-byto-orange focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 transform -translate-x-full lg:hidden transition-transform duration-300 ease-in-out">
+        <div class="fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm" id="mobile-sidebar-overlay"></div>
+        <div class="relative w-72 max-w-[calc(100%-3rem)] h-full bg-[var(--bg-page-primary)] shadow-xl p-6">
+            <div class="flex items-center justify-between mb-8">
+                <a href="#" class="text-2xl font-extrabold byto-orange-text">BYTO</a>
+                <button id="close-sidebar-button" aria-label="Close menu" class="text-text-secondary hover:text-byto-orange">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-3">
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Home</a>
+                <a href="#solutions" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">About BYTO</a>
+                <a href="#partners" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">For Partners</a>
+                <a href="#support" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Support</a>
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">My Profile</a>
+            </nav>
+            <div class="mt-10 pt-6 border-t border-[var(--border-color)] space-y-4">
+                <a href="#" class="block text-center text-byto-orange font-semibold hover:underline">Login / Sign Up</a>
+                <a href="#tracking-page" class="block text-center btn btn-primary w-full py-2.5">Track Shipment</a>
+            </div>
+        </div>
+    </div>
+    <div class="page-wrapper">
+      <section class="search-section">
+        <h1 class="search-title">Track Your Shipment</h1>
+        <form id="trackingForm" novalidate>
+          <div class="search-bar-wrapper">
+            <label for="trackingIdInput" class="sr-only">Tracking ID</label>
+            <span class="search-icon" aria-hidden="true"
+              ><i class="fas fa-search"></i
+            ></span>
+            <input
+              type="text"
+              id="trackingIdInput"
+              class="search-input"
+              placeholder="Enter Tracking ID (e.g., BYTO12345)"
+              required
+            />
+            <button type="submit" class="search-button" id="trackNowButton">
+              <span class="button-text">Track Now</span>
+              <div class="spinner"></div>
+            </button>
+          </div>
+        </form>
+        <span class="search-error-message" id="searchError"></span>
+      </section>
+
+      <div id="initialContentContainer">
+        <div class="info-card how-it-works">
+          <h3>How BYTO Tracking Works</h3>
+          <ol class="how-it-works-steps">
+            <li>
+              <span class="step-number">1</span>
+              <span class="step-text"
+                ><h4>Enter Your ID</h4>
+                <p>
+                  Input the Tracking ID provided in your booking confirmation.
+                </p></span
+              >
+            </li>
+            <li>
+              <span class="step-number">2</span>
+              <span class="step-text"
+                ><h4>View Real-Time Updates</h4>
+                <p>
+                  See the current location and status updates along the route.
+                </p></span
+              >
+            </li>
+            <li>
+              <span class="step-number">3</span>
+              <span class="step-text"
+                ><h4>Get ETA</h4>
+                <p>
+                  Find out the estimated delivery date and time for your
+                  shipment.
+                </p></span
+              >
+            </li>
+          </ol>
+        </div>
+
+        <div class="info-card download-app">
+          <h3>Track on the Go!</h3>
+          <p>
+            Download the BYTO mobile app for seamless tracking, booking, and
+            managing your shipments anytime, anywhere.
+          </p>
+          <div class="app-store-buttons">
+            <a href="#" target="_blank" rel="noopener noreferrer"
+              ><img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/1200px-Download_on_the_App_Store_Badge.svg.png"
+                alt="Download on the App Store"
+                onerror="this.style.display='none'"
+            /></a>
+            <a href="#" target="_blank" rel="noopener noreferrer"
+              ><img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/1200px-Google_Play_Store_badge_EN.svg.png"
+                alt="Get it on Google Play"
+                onerror="this.style.display='none'"
+            /></a>
+          </div>
+        </div>
+
+        <div class="info-card faq-section">
+          <h3>Common Tracking Questions</h3>
+          <div class="faq-accordion" id="faqAccordion">
+            <div class="faq-item">
+              <button
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faqAnswer1"
+              >
+                <span>How accurate is the tracking?</span>
+                <span class="icon"><i class="fas fa-chevron-down"></i></span>
+              </button>
+              <div class="faq-answer" id="faqAnswer1" role="region">
+                <p>
+                  Our tracking uses GPS technology updated frequently to provide
+                  the most accurate location data available. Minor delays in
+                  updates can occur based on network connectivity.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faqAnswer2"
+              >
+                <span>What if my ETA changes?</span>
+                <span class="icon"><i class="fas fa-chevron-down"></i></span>
+              </button>
+              <div class="faq-answer" id="faqAnswer2" role="region">
+                <p>
+                  Estimated Time of Arrival (ETA) can change due to traffic,
+                  weather, or unforeseen route adjustments. We update the ETA
+                  automatically if delays occur. You can also enable
+                  notifications in the app.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faqAnswer3"
+              >
+                <span>My tracking ID isn't working.</span>
+                <span class="icon"><i class="fas fa-chevron-down"></i></span>
+              </button>
+              <div class="faq-answer" id="faqAnswer3" role="region">
+                <p>
+                  Please double-check the Tracking ID for typos. If it's correct
+                  and still not found, it might take a few hours after booking
+                  for tracking to activate. If the problem persists, please
+                  contact support.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="tracking-results" id="trackingResultsSection">
+        <section class="current-summary-section">
+          <div class="status-animation" id="statusAnimationContainer">
+            <dotlottie-player
+              id="statusLottiePlayer"
+              background="transparent"
+              speed="1"
+              style="width: 100%; height: 100%"
+              loop
+              autoplay
+              title="Shipment Status Animation"
+            ></dotlottie-player>
+          </div>
+          <div class="summary-details">
+            <h2 id="summaryStatus">Loading Status...</h2>
+            <p id="summaryLocation">Fetching current location...</p>
+            <div class="summary-eta">
+              <h3>Estimated Delivery</h3>
+              <p id="summaryEtaDateTime">Calculating...</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="timeline-details-layout">
+          <section class="timeline-container">
+            <h3>Shipment Journey</h3>
+            <ul class="timeline-list" id="shipmentTimeline"></ul>
+          </section>
+
+          <section class="details-info-container">
+            <h3>Shipment Details</h3>
+            <ul class="details-list" id="shipmentDetailsList"></ul>
+            <div class="share-button-container">
+              <button class="share-button" id="shareTrackingBtn">
+                <i class="fas fa-share-alt"></i> Share Tracking
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <section class="support-shortcut">
+          <button class="support-button" id="supportChatBtn">
+            <i class="fas fa-headset"></i> Need Help?
+          </button>
+          <a href="/faq" class="faq-link">Common Questions</a>
+        </section>
+      </section>
+    </div>
+    <div
+      id="shareModal"
+      class="modal"
+      aria-labelledby="shareModalTitle"
+      aria-modal="true"
+      role="dialog"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          onclick="closeModal('shareModal')"
+          aria-label="Close Share Dialog"
+        >
+          &times;
+        </button>
+        <h2 class="modal-title" id="shareModalTitle">Share Tracking Link</h2>
+        <div class="share-options">
+          <div class="share-link-section">
+            <label for="shareableLink"
+              >Shareable Link (Expires in 24 hours):</label
+            >
+            <div style="display: flex; gap: 0.5rem; align-items: center">
+              <input
+                type="text"
+                id="shareableLink"
+                value="Generating link..."
+                readonly
+                style="flex-grow: 1"
+              />
+              <button
+                class="copy-button"
+                id="copyShareLinkBtn"
+                title="Copy Link"
+              >
+                <i class="far fa-copy fa-lg"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="share-security-note">
+          Note: This link provides limited tracking information and expires
+          automatically.
+        </p>
+      </div>
+    </div>
+<div id="footer"></div>
+
+    <script>
+      fetch("header.html")
+        .then((res) => res.text())
+        .then((data) => (document.getElementById("header").innerHTML = data));
+
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => (document.getElementById("footer").innerHTML = data));
+      // --- DOM Element Selectors ---
+      const trackingForm = document.getElementById("trackingForm");
+      const trackButton = document.getElementById("trackNowButton");
+      const trackingInput = document.getElementById("trackingIdInput");
+      const searchError = document.getElementById("searchError");
+      const initialContentContainer = document.getElementById(
+        "initialContentContainer"
+      );
+      const trackingResultsSection = document.getElementById(
+        "trackingResultsSection"
+      );
+      const summaryStatus = document.getElementById("summaryStatus");
+      const summaryLocation = document.getElementById("summaryLocation");
+      const summaryEtaDateTime = document.getElementById("summaryEtaDateTime");
+      const statusLottiePlayer = document.getElementById("statusLottiePlayer");
+      const statusAnimationContainer = document.getElementById(
+        "statusAnimationContainer"
+      );
+      const shipmentTimelineList = document.getElementById("shipmentTimeline");
+      const shipmentDetailsList = document.getElementById(
+        "shipmentDetailsList"
+      );
+      const shareTrackingBtn = document.getElementById("shareTrackingBtn");
+      const copyShareLinkBtn = document.getElementById("copyShareLinkBtn");
+      const shareableLinkInput = document.getElementById("shareableLink");
+      const supportChatBtn = document.getElementById("supportChatBtn");
+      const faqAccordion = document.getElementById("faqAccordion");
+
+      let currentTrackingData = null;
+
+      // --- Mock Data (Simulates backend response) ---
+      const mockTrackingData = {
+        BYTO12345: {
+          trackingId: "BYTO12345",
+          status: "In Transit",
+          vehicleType: "Tata Ace",
+          pickupLocation: {
+            name: "Jaipur Warehouse",
+            lat: 26.9124,
+            lng: 75.7873,
+          },
+          deliveryLocation: {
+            name: "Customer Address, Delhi",
+            lat: 28.7041,
+            lng: 77.1025,
+          },
+          currentLocation: {
+            name: "Near Behror, Rajasthan",
+            lat: 27.8825,
+            lng: 76.2841,
+          },
+          estimatedDelivery: "2025-05-15T16:00:00Z",
+          isDelayed: false,
+          timeline: [
+            {
+              id: 1,
+              status: "Booked",
+              location: "Online Portal",
+              timestamp: "2025-05-14T10:00:00Z",
+              completed: true,
+            },
+            {
+              id: 2,
+              status: "Picked Up",
+              location: "Jaipur Warehouse",
+              timestamp: "2025-05-14T14:30:00Z",
+              completed: true,
+            },
+            {
+              id: 3,
+              status: "In Transit",
+              location: "Departed Jaipur Hub",
+              timestamp: "2025-05-14T15:15:00Z",
+              completed: true,
+            },
+            {
+              id: 4,
+              status: "In Transit",
+              location: "Near Behror, Rajasthan",
+              timestamp: "2025-05-14T23:30:00Z",
+              completed: false,
+              current: true,
+            },
+            {
+              id: 5,
+              status: "Out for Delivery",
+              location: "Delhi Hub",
+              timestamp: null,
+              completed: false,
+            },
+            {
+              id: 6,
+              status: "Delivered",
+              location: "Customer Address, Delhi",
+              timestamp: null,
+              completed: false,
+            },
+          ],
+          lottieUrl:
+            "https://lottie.host/2e629fe9-9465-4cbc-9639-221a4c7a7e26/GobphdBrqX.lottie",
+        },
+        BYTO67890: {
+          trackingId: "BYTO67890",
+          status: "Delivered",
+          vehicleType: "Mahindra Bolero Pickup",
+          pickupLocation: { name: "Ajmer Hub", lat: 26.4499, lng: 74.6399 },
+          deliveryLocation: {
+            name: "Business Park, Gurgaon",
+            lat: 28.4595,
+            lng: 77.0266,
+          },
+          currentLocation: { name: "Delivered", lat: 28.4595, lng: 77.0266 },
+          estimatedDelivery: "2025-05-07T11:00:00Z",
+          actualDelivery: "2025-05-07T10:45:00Z",
+          isDelayed: false,
+          timeline: [
+            {
+              id: 1,
+              status: "Booked",
+              location: "BYTO App",
+              timestamp: "2025-05-06T09:15:00Z",
+              completed: true,
+            },
+            {
+              id: 2,
+              status: "Picked Up",
+              location: "Ajmer Hub",
+              timestamp: "2025-05-06T13:00:00Z",
+              completed: true,
+            },
+            {
+              id: 3,
+              status: "In Transit",
+              location: "Departed Ajmer",
+              timestamp: "2025-05-06T13:45:00Z",
+              completed: true,
+            },
+            {
+              id: 4,
+              status: "In Transit",
+              location: "Reached Gurgaon Outskirts",
+              timestamp: "2025-05-07T09:00:00Z",
+              completed: true,
+            },
+            {
+              id: 5,
+              status: "Out for Delivery",
+              location: "Gurgaon Hub",
+              timestamp: "2025-05-07T09:30:00Z",
+              completed: true,
+            },
+            {
+              id: 6,
+              status: "Delivered",
+              location: "Business Park, Gurgaon",
+              timestamp: "2025-05-07T10:45:00Z",
+              completed: true,
+              current: true,
+            },
+          ],
+          lottieUrl: null,
+        },
+      };
+
+      // --- Helper Functions ---
+      function showToast(message, type = "info") {
+        const existingToast = document.getElementById("toastNotification");
+        if (existingToast) existingToast.remove();
+        const toast = document.createElement("div");
+        toast.id = "toastNotification";
+        toast.className = `toast ${type}`;
+        const p = document.createElement("p");
+        p.className = "toast-message";
+        p.textContent = message;
+        toast.appendChild(p);
+        document.body.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.add("show");
+        });
+        toast.addEventListener("animationend", (e) => {
+          if (e.animationName === "fadeOutToast") {
+            toast.remove();
+          }
+        });
+      }
+
+      function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.remove("show");
+      }
+
+      function openModal(modalId, event) {
+        if (event) event.preventDefault();
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.classList.add("show");
+          const firstFocusable = modal.querySelector(
+            'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])'
+          );
+          if (firstFocusable) {
+            setTimeout(() => firstFocusable.focus(), 50);
+          }
+        }
+      }
+
+      function formatDateTime(isoString) {
+        if (!isoString) return "Pending";
+        try {
+          const date = new Date(isoString);
+          return date.toLocaleString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          });
+        } catch (e) {
+          console.error("Error formatting date:", e);
+          return "Invalid Date";
+        }
+      }
+
+      function copyToClipboard(text, buttonElement) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            showToast("Copied!", "success");
+            const originalIcon = buttonElement.innerHTML;
+            buttonElement.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => {
+              buttonElement.innerHTML = originalIcon;
+            }, 1500);
+          })
+          .catch((err) => {
+            showToast("Failed to copy!", "error");
+            console.error("Failed to copy text: ", err);
+          });
+      }
+
+      // --- Update UI Functions ---
+      function updateStatusSummary(data) {
+        summaryStatus.textContent = data.status;
+        const latestTimelineEntry = data.timeline
+          .slice()
+          .reverse()
+          .find((item) => item.timestamp);
+        summaryLocation.textContent = `Latest Update: ${
+          latestTimelineEntry?.location ||
+          data.currentLocation?.name ||
+          "Status Updated"
+        }`;
+        summaryEtaDateTime.textContent = formatDateTime(data.estimatedDelivery);
+        summaryEtaDateTime.className = "";
+        if (data.isDelayed) {
+          summaryEtaDateTime.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Delayed - New ETA: ${formatDateTime(
+            data.estimatedDelivery
+          )}`;
+          summaryEtaDateTime.classList.add("warning");
+        }
+        if (data.status === "Delivered" && data.actualDelivery) {
+          summaryEtaDateTime.textContent = `Delivered on ${formatDateTime(
+            data.actualDelivery
+          )}`;
+          summaryEtaDateTime.classList.add("delivered");
+        }
+        if (
+          data.status === "In Transit" &&
+          data.lottieUrl &&
+          statusLottiePlayer &&
+          statusAnimationContainer
+        ) {
+          statusLottiePlayer.load(data.lottieUrl);
+          statusAnimationContainer.classList.add("visible");
+        } else if (statusAnimationContainer) {
+          statusAnimationContainer.classList.remove("visible");
+        }
+      }
+
+      function updateTimeline(timelineData) {
+        shipmentTimelineList.innerHTML = "";
+        if (!timelineData || timelineData.length === 0) {
+          shipmentTimelineList.innerHTML =
+            "<li>No timeline data available.</li>";
+          return;
+        }
+        let completedCount = 0;
+        timelineData.forEach((item) => {
+          if (item.completed) completedCount++;
+        });
+        const currentItemIndex = timelineData.findIndex((item) => item.current);
+        let progressPercent = 0;
+        if (timelineData.length > 1) {
+          if (
+            currentItemIndex !== -1 &&
+            !timelineData[currentItemIndex].completed
+          ) {
+            progressPercent =
+              (currentItemIndex / (timelineData.length - 1)) * 100;
+          } else {
+            progressPercent =
+              (completedCount /
+                (timelineData.length > 1 ? timelineData.length - 1 : 1)) *
+              100;
+          }
+        } else if (completedCount > 0) {
+          progressPercent = 100;
+        }
+        shipmentTimelineList.style.setProperty(
+          "--line-progress",
+          `${Math.min(progressPercent, 100)}%`
+        );
+        timelineData.forEach((item) => {
+          const li = document.createElement("li");
+          li.classList.add("timeline-item");
+          let iconHtml = "";
+          let iconClass = "pending";
+          if (item.completed) {
+            iconClass = "completed";
+            iconHtml = '<i class="fas fa-check"></i>';
+          }
+          if (item.current) {
+            iconClass = "current";
+            if (
+              item.status === "In Transit" ||
+              item.status === "Out for Delivery"
+            ) {
+              iconHtml = '<i class="fas fa-truck"></i>';
+            } else if (item.status === "Delivered") {
+              iconHtml = '<i class="fas fa-box-check"></i>'; // Consider FA Pro or alternative
+            } else {
+              iconHtml = '<i class="far fa-dot-circle"></i>';
+            }
+          } else if (!item.completed) {
+            iconClass = "pending";
+            iconHtml = '<i class="far fa-circle" style="opacity: 0.5;"></i>';
+          }
+          li.classList.add(iconClass);
+          li.innerHTML = `
+                    <div class="timeline-icon-wrapper">${iconHtml}</div>
+                    <div class="timeline-content">
+                        <h4>${item.status}</h4>
+                        ${item.location ? `<p>${item.location}</p>` : ""}
+                        <time>${formatDateTime(item.timestamp)}</time>
+                    </div>`;
+          shipmentTimelineList.appendChild(li);
+        });
+      }
+
+      function updateDetailsList(data) {
+        shipmentDetailsList.innerHTML = "";
+        const details = [
+          { label: "Tracking ID", value: data.trackingId, copy: true },
+          { label: "Status", value: data.status },
+          { label: "Vehicle Type", value: data.vehicleType || "N/A" },
+          {
+            label: "Pickup Location",
+            value: data.pickupLocation.name || "N/A",
+          },
+          {
+            label: "Delivery Location",
+            value: data.deliveryLocation.name || "N/A",
+          },
+        ];
+        details.forEach((detail) => {
+          const li = document.createElement("li");
+          const copyButtonHtml = detail.copy
+            ? `<button class="copy-button" onclick="copyToClipboard('${detail.value}', this)" title="Copy ${detail.label}"><i class="far fa-copy"></i></button>`
+            : "";
+          li.innerHTML = `<strong>${detail.label}:</strong><span class="value">${detail.value} ${copyButtonHtml}</span>`;
+          shipmentDetailsList.appendChild(li);
+        });
+      }
+
+      function displayTrackingInfo(data) {
+        currentTrackingData = data;
+        updateStatusSummary(data);
+        updateTimeline(data.timeline);
+        updateDetailsList(data);
+        initialContentContainer.style.display = "none";
+        trackingResultsSection.style.display = "block";
+        trackingResultsSection.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+
+      // --- Event Listeners ---
+      if (trackingForm) {
+        trackingForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const trackingId = trackingInput.value.trim().toUpperCase();
+          searchError.textContent = "";
+          searchError.style.display = "none";
+          trackButton.classList.add("loading");
+          trackButton.disabled = true;
+          initialContentContainer.style.display = "none";
+          trackingResultsSection.style.display = "none";
+          if (!trackingId) {
+            searchError.textContent = "Please enter a Tracking ID.";
+            searchError.style.display = "block";
+            trackingInput.focus();
+            trackButton.classList.remove("loading");
+            trackButton.disabled = false;
+            initialContentContainer.style.display = "grid";
+            return;
+          }
+          console.log(`Simulating backend call for Tracking ID: ${trackingId}`);
+          setTimeout(() => {
+            trackButton.classList.remove("loading");
+            trackButton.disabled = false;
+            const data = mockTrackingData[trackingId];
+            if (data) {
+              displayTrackingInfo(data);
+            } else {
+              searchError.innerHTML = `Tracking ID "<strong>${trackingId}</strong>" not found. Please verify the ID or <a href="#" onclick="alert('Contact support clicked'); return false;">contact support</a>.`;
+              searchError.style.display = "block";
+              initialContentContainer.style.display = "grid";
+              trackingResultsSection.style.display = "none";
+            }
+          }, 1200);
+        });
+      }
+
+      if (shareTrackingBtn) {
+        shareTrackingBtn.addEventListener("click", (event) => {
+          if (!currentTrackingData) {
+            showToast("No tracking data to share.", "error");
+            return;
+          }
+          console.log(
+            `Simulating share link generation for: ${currentTrackingData.trackingId}`
+          );
+          const simulatedLink = `https://byto.example.app/share/${Math.random()
+            .toString(36)
+            .substring(2, 10)}`;
+          shareableLinkInput.value = simulatedLink;
+          openModal("shareModal", event);
+        });
+      }
+
+      if (copyShareLinkBtn) {
+        copyShareLinkBtn.addEventListener("click", function () {
+          copyToClipboard(shareableLinkInput.value, this);
+        });
+      }
+
+      if (supportChatBtn) {
+        supportChatBtn.addEventListener("click", () => {
+          console.log("Open Support Chat Widget (simulation)");
+          showToast("Support Chat Widget would open here.", "info");
+        });
+      }
+
+      if (faqAccordion) {
+        faqAccordion.addEventListener("click", (e) => {
+          const questionButton = e.target.closest(".faq-question");
+          if (!questionButton) return;
+          const item = questionButton.parentElement;
+          const answer = item.querySelector(".faq-answer");
+          const isExpanded =
+            questionButton.getAttribute("aria-expanded") === "true";
+          questionButton.setAttribute("aria-expanded", String(!isExpanded));
+          questionButton.classList.toggle("active");
+          answer.classList.toggle("show");
+          if (answer.classList.contains("show")) {
+            answer.style.maxHeight = answer.scrollHeight + "px";
+            answer.style.paddingTop = "0.5rem";
+            answer.style.paddingBottom = "1rem";
+          } else {
+            answer.style.maxHeight = "0";
+            answer.style.paddingTop = "0";
+            answer.style.paddingBottom = "0";
+          }
+          faqAccordion.querySelectorAll(".faq-item").forEach((otherItem) => {
+            if (otherItem !== item) {
+              const otherQuestion = otherItem.querySelector(".faq-question");
+              const otherAnswer = otherItem.querySelector(".faq-answer");
+              if (otherQuestion.classList.contains("active")) {
+                otherQuestion.setAttribute("aria-expanded", "false");
+                otherQuestion.classList.remove("active");
+                otherAnswer.classList.remove("show");
+                otherAnswer.style.maxHeight = "0";
+                otherAnswer.style.paddingTop = "0";
+                otherAnswer.style.paddingBottom = "0";
+              }
+            }
+          });
+        });
+      }
+
+      // --- Initial Setup on Page Load ---
+      document.addEventListener("DOMContentLoaded", () => {
+        if (trackingResultsSection)
+          trackingResultsSection.style.display = "none";
+        if (initialContentContainer)
+          initialContentContainer.style.display = "grid";
+        const urlParams = new URLSearchParams(window.location.search);
+        const trackingIdFromUrl = urlParams.get("trackingId");
+        if (trackingIdFromUrl && trackingInput && trackButton) {
+          trackingInput.value = trackingIdFromUrl.toUpperCase();
+          trackButton.click();
+        }
+      });
+    </script>
+  </body>
+</html>

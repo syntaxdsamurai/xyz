@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact BYTO - Let's Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+    <style>
+        :root {
+            --primary-color: #ff914d;
+            --primary-hover-color: #e67e3a;
+            --primary-light-color: #fff6f0;
+            --primary-dark-color: #d96a2b;
+            --secondary-color: #3a506b;
+            --text-dark: #1f1f1f;
+            --text-medium: #555555;
+            --text-light: #888888;
+            --text-on-primary: #ffffff; /* Explicit color for text on primary bg */
+            --background-body: #f7f8fc;
+            --background-card: #ffffff;
+            --background-hero-gradient: linear-gradient(135deg, #fffaf5 0%, #fff0e6 100%);
+            --border-color: #e9eaf0;
+            --success-color: #2ecc71;
+            --success-light-color: #eafaf1;
+            --error-color: #e74c3c;
+            --error-light-color: #fdedec;
+            --font-family: 'Poppins', sans-serif;
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 20px;
+            --shadow-subtle: 0 4px 12px rgba(0,0,0,0.04);
+            --shadow-medium: 0 8px 25px rgba(0,0,0,0.07);
+            --shadow-large: 0 15px 45px rgba(0,0,0,0.1);
+            --transition-speed: 0.3s;
+            --transition-bezier: cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-medium);
+            line-height: 1.7;
+            background-color: var(--background-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--text-dark);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: clamp(2.5rem, 6vw, 3.8rem); margin-bottom: 1.5rem; font-weight: 800; letter-spacing: -0.75px; }
+        h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 3rem; text-align: center; font-weight: 700;}
+        h3 { font-size: clamp(1.4rem, 4vw, 1.8rem); margin-bottom: 1.2rem; font-weight: 600;}
+        h4 { font-size: clamp(1.1rem, 3vw, 1.3rem); margin-bottom: 0.8rem; font-weight: 600;}
+
+        p { margin-bottom: 1.5rem; }
+        p.lead {
+            font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+            color: var(--text-medium);
+            margin-bottom: 2.5rem;
+            max-width: 60ch;
+            opacity: 0.9;
+            font-weight: 400;
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color var(--transition-speed) var(--transition-bezier);
+        }
+        a:hover {
+            color: var(--primary-hover-color);
+        }
+
+        /* Main Content Area */
+        main.contact-us-page {
+            /* No specific styles needed */
+        }
+
+        /* Section Styling */
+        .contact-section {
+            padding: clamp(60px, 10vw, 100px) clamp(15px, 4vw, 40px);
+            position: relative;
+        }
+        .contact-section.bg-pattern {
+            background-color: var(--primary-light-color);
+        }
+         .contact-section.bg-white {
+             background-color: var(--background-card);
+         }
+
+        /* Container for centering content */
+        .container {
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            /* CRITICAL FIX: Reduced padding and font-size */
+            padding: 14px 28px;
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.9rem; /* Reduced font size */
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed) var(--transition-bezier);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px; /* Reduced gap */
+            text-align: center;
+            line-height: 1.5;
+            white-space: nowrap;
+            letter-spacing: 0.5px; /* Reduced letter spacing */
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn > * {
+            position: relative;
+            z-index: 2;
+            color: inherit;
+        }
+        .btn svg {
+            width: 1.1em; /* Adjusted icon size */
+            height: 1.1em;
+        }
+
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--text-on-primary); /* Use explicit contrast color */
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(255, 145, 77, 0.3);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); /* Softer shimmer */
+            transition: left 0.6s ease-in-out; /* Slightly slower shimmer */
+            z-index: 1;
+        }
+        .btn-primary:hover::before {
+            left: 150%;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover-color);
+            border-color: var(--primary-hover-color);
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 7px 18px rgba(255, 145, 77, 0.4);
+        }
+         .btn-primary:hover span, .btn-primary:hover svg {
+            color: var(--text-on-primary); /* CRITICAL FIX: Ensure text stays white */
+        }
+        .btn-primary:active {
+             transform: translateY(-1px) scale(0.99);
+             box-shadow: 0 2px 8px rgba(255, 145, 77, 0.25);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--text-on-primary); /* CRITICAL FIX: Text becomes white */
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 145, 77, 0.2);
+        }
+        .btn-outline:hover span, .btn-outline:hover svg {
+            color: var(--text-on-primary); /* CRITICAL FIX: Ensure children also change color */
+        }
+        .btn-outline.btn-secondary {
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        .btn-outline.btn-secondary:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-on-primary); /* CRITICAL FIX: Text becomes white */
+            box-shadow: 0 4px 12px rgba(58, 80, 107, 0.2);
+        }
+         .btn-outline.btn-secondary:hover span, .btn-outline.btn-secondary:hover svg {
+            color: var(--text-on-primary); /* CRITICAL FIX: Ensure children also change color */
+        }
+
+
+        /* --- Hero Section --- */
+        .contact-hero {
+            background: var(--background-hero-gradient);
+            text-align: center;
+            padding: clamp(70px, 12vw, 120px) clamp(15px, 4vw, 40px); /* Adjusted padding */
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+            filter: blur(60px);
+            animation: heroFloat 20s infinite alternate ease-in-out;
+        }
+        .hero-bg-element.one {
+            width: 400px; height: 400px; background-color: var(--primary-color);
+            top: -100px; left: -100px; animation-duration: 22s;
+        }
+        .hero-bg-element.two {
+            width: 300px; height: 300px; background-color: var(--secondary-color);
+            bottom: -80px; right: -80px; animation-duration: 18s; animation-delay: -4s;
+        }
+        @keyframes heroFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -30px) rotate(25deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .contact-hero .container { position: relative; z-index: 1; }
+        .contact-hero h1 { color: var(--text-dark); font-weight: 800; }
+        .contact-hero p.lead { color: var(--text-medium); max-width: 55ch; margin-left: auto; margin-right: auto; }
+
+        /* --- Contact Info Section --- */
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: clamp(25px, 3.5vw, 35px);
+        }
+        .info-card {
+            background-color: var(--background-card);
+            padding: clamp(25px, 3.5vw, 35px);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-subtle);
+            text-align: left;
+            transition: transform var(--transition-speed) var(--transition-bezier), box-shadow var(--transition-speed) var(--transition-bezier);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-light-color);
+        }
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+        .info-card-header { display: flex; align-items: center; margin-bottom: 1.5rem; }
+        .info-card-icon {
+            width: 50px; height: 50px;
+            border-radius: var(--border-radius-sm);
+            background-color: var(--primary-light-color);
+            color: var(--primary-color);
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 1rem;
+            transition: all var(--transition-speed) var(--transition-bezier);
+            flex-shrink: 0;
+        }
+        .info-card:hover .info-card-icon {
+            background-color: var(--primary-color);
+            color: var(--background-white);
+            transform: scale(1.05);
+        }
+        .info-card-icon svg { width: 24px; height: 24px; }
+        .info-card h4 { color: var(--text-dark); margin-bottom: 0.2rem; }
+        .info-card p, .info-card a { font-size: 0.9rem; color: var(--text-medium); line-height: 1.6; margin-bottom: 0.15rem; }
+        .info-card a { display: inline-block; word-break: break-all; }
+        .info-card a:hover { color: var(--primary-hover-color); text-decoration: underline; }
+
+        /* --- Contact Form Section --- */
+        .contact-form-section h2 {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .contact-form-intro-text {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 3rem auto;
+            font-size: 1rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+        .contact-form-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(30px, 5vw, 50px);
+            background-color: var(--background-card);
+            padding: clamp(30px, 5vw, 50px);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-large);
+        }
+        @media (min-width: 992px) {
+            .contact-form-layout {
+                grid-template-columns: 0.8fr 1.2fr;
+                align-items: center;
+            }
+        }
+        .contact-form-details h3 {
+            margin-bottom: 1.2rem;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            color: var(--text-dark);
+        }
+        .contact-form-details p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        .social-links {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 20px;
+        }
+        .social-links a {
+            color: var(--secondary-color);
+            font-size: 1.6rem;
+            transition: transform var(--transition-speed) var(--transition-bezier), color var(--transition-speed) var(--transition-bezier);
+        }
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px) scale(1.15);
+        }
+
+        #contact-form {
+            width: 100%;
+        }
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: var(--background-body);
+            transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background-color var(--transition-speed) ease;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-light);
+            opacity: 0.6;
+        }
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--background-white);
+            box-shadow: 0 0 0 3px rgba(255, 145, 77, 0.2), inset 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .form-group .error-message {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: none;
+            font-weight: 500;
+        }
+        .form-group input.invalid,
+        .form-group textarea.invalid {
+            border-color: var(--error-color) !important;
+            background-color: var(--error-light-color) !important;
+        }
+        .form-group input.invalid:focus,
+        .form-group textarea.invalid:focus {
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+        }
+        .form-group .error-message.visible {
+            display: block;
+        }
+
+        /* --- Map Section --- */
+        .map-section {
+            padding-top: 0;
+            padding-bottom: 0;
+            background-color: var(--background-body);
+        }
+        #contact-map {
+            width: 100%;
+            height: clamp(380px, 55vh, 480px);
+            border-radius: 0;
+            box-shadow: none;
+            background-color: var(--border-light-color);
+            overflow: hidden;
+        }
+        .map-container-wrapper {
+             border-radius: var(--border-radius-lg);
+             overflow: hidden;
+             box-shadow: var(--shadow-large);
+             margin-top: 3rem;
+        }
+
+
+        /* --- Support Links Section (Chat/FAQ) --- */
+        .support-links-section {
+            text-align: center;
+            padding-top: clamp(60px, 10vw, 100px);
+            padding-bottom: clamp(60px, 10vw, 100px);
+        }
+        .support-links-section p {
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        .support-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        /* Floating Action Button for Chat */
+        .fab-chat {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover-color) 100%);
+            color: var(--background-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-large);
+            cursor: pointer;
+            transition: all 0.25s var(--transition-bezier);
+            z-index: 1000;
+            border: 3px solid var(--background-white);
+            animation: fabPulse 2.5s infinite ease-in-out 1.5s;
+        }
+        @keyframes fabPulse {
+            0% { transform: scale(1); box-shadow: var(--shadow-large), 0 0 0 0 rgba(255,145,77,0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 18px 45px rgba(255,145,77,0.25), 0 0 0 12px rgba(255,145,77,0); }
+            100% { transform: scale(1); box-shadow: var(--shadow-large), 0 0 0 0 rgba(255,145,77,0.4); }
+        }
+        .fab-chat:hover {
+            background: linear-gradient(135deg, var(--primary-hover-color) 0%, var(--primary-dark-color) 100%);
+            transform: scale(1.1) rotate(10deg);
+            animation-play-state: paused;
+            box-shadow: 0 10px 30px rgba(255,145,77,0.35);
+        }
+        .fab-chat svg {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.2s var(--transition-bezier);
+        }
+        .fab-chat:hover svg {
+            transform: scale(1.05);
+        }
+
+
+        /* --- Form Submission Feedback --- */
+        .form-submission-feedback {
+            margin-top: 2rem;
+            padding: 18px 25px;
+            border-radius: var(--border-radius-md);
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+        .form-submission-feedback.success {
+            background-color: var(--success-light-color);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+        .form-submission-feedback.error {
+            background-color: var(--error-light-color);
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+        }
+        .form-submission-feedback.visible {
+            display: block;
+            animation: fadeInFeedback 0.5s var(--transition-bezier);
+        }
+        @keyframes fadeInFeedback {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Scroll Animations --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s var(--transition-bezier), transform 0.8s var(--transition-bezier);
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* --- Responsiveness --- */
+        @media (max-width: 992px) { /* Tablet */
+            .contact-form-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .contact-form-details {
+                padding-right: 0;
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            #contact-form {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) { /* Smaller Tablet / Large Mobile */
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+            }
+             .contact-hero h1 { font-size: clamp(2.2rem, 6vw, 2.8rem); }
+             .contact-hero p.lead { font-size: clamp(1.05rem, 3vw, 1.25rem); }
+             .contact-form-section h2 { font-size: clamp(1.8rem, 5vw, 2.2rem); }
+             .contact-form-details h3 { font-size: clamp(1.4rem, 4vw, 1.7rem); }
+        }
+
+        @media (max-width: 576px) { /* Mobile */
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; margin-bottom: 2.5rem; }
+            h3 { font-size: 1.4rem; }
+            p.lead { font-size: 1rem; }
+
+            .contact-section { padding: 50px 15px; }
+            .contact-hero { padding-top: 60px; padding-bottom: 60px;}
+
+            .contact-form-section h2 {
+                text-align: center;
+                margin-bottom: 1.5rem;
+            }
+            .contact-form-intro-text {
+                margin-bottom: 2rem;
+                padding: 0;
+                font-size: 1rem;
+            }
+            .contact-form-wrapper {
+                padding: 25px 15px;
+                box-shadow: var(--shadow-medium);
+            }
+            .contact-form-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .contact-form-details {
+                order: 0; /* Text block above form */
+                text-align: left;
+                margin-bottom: 0;
+            }
+            .contact-form-details h3 {
+                font-size: 1.5rem;
+                text-align: left;
+            }
+             .contact-form-details p {
+                font-size: 0.9rem;
+            }
+            .social-links {
+                justify-content: flex-start;
+                margin-top: 1.5rem;
+                gap: 20px;
+            }
+             .social-links a { font-size: 1.6rem; }
+
+
+            #contact-form {
+                padding: 0;
+                box-shadow: none;
+                border: none;
+                width: 100%;
+            }
+            .form-group input[type="text"],
+            .form-group input[type="email"],
+            .form-group textarea {
+                padding: 15px 18px;
+            }
+            .form-group textarea { min-height: 140px; }
+            .form-group label { font-size: 0.9rem; }
+
+            .support-buttons .btn {
+                width: 100%;
+                font-size: 0.95rem;
+                padding: 15px 20px;
+            }
+            .fab-chat {
+                width: 60px; height: 60px; bottom: 20px; right: 20px;
+            }
+            .fab-chat svg { width: 28px; height: 28px; }
+        }
+
+    </style>
+</head>
+<body>
+  <header id="main-header" class="sticky top-0 z-50 bg-transparent" style="height: 75px;">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <a href="#" class="text-3xl font-bold byto-orange-text" style="font-family: 'Poppins', sans-serif; font-weight: 800;">BYTO</a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="#" class="text-base text-text-primary hover:text-byto-orange active-link">Home</a>
+                <a href="#solutions" class="text-base text-text-primary hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="text-base text-text-primary hover:text-byto-orange">About BYTO</a>
+                <a href="regpage.html" class="text-base text-text-primary hover:text-byto-orange">For Partners</a>
+                <a href="ContactUs.html" class="text-base text-text-primary hover:text-byto-orange">Support</a>
+            </nav>
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="SignUp.html" class="text-base text-text-primary hover:text-byto-orange">Login</a>
+                <a href="Tracking.html" class="btn btn-primary text-sm">Track Shipment</a>
+            </div>
+            <div class="lg:hidden">
+                <button id="mobile-menu-button" aria-label="Open menu" class="text-text-primary hover:text-byto-orange focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 transform -translate-x-full lg:hidden transition-transform duration-300 ease-in-out">
+        <div class="fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm" id="mobile-sidebar-overlay"></div>
+        <div class="relative w-72 max-w-[calc(100%-3rem)] h-full bg-[var(--bg-page-primary)] shadow-xl p-6">
+            <div class="flex items-center justify-between mb-8">
+                <a href="#" class="text-2xl font-extrabold byto-orange-text">BYTO</a>
+                <button id="close-sidebar-button" aria-label="Close menu" class="text-text-secondary hover:text-byto-orange">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-3">
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Home</a>
+                <a href="#solutions" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">About BYTO</a>
+                <a href="#partners" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">For Partners</a>
+                <a href="#support" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Support</a>
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">My Profile</a>
+            </nav>
+            <div class="mt-10 pt-6 border-t border-[var(--border-color)] space-y-4">
+                <a href="#" class="block text-center text-byto-orange font-semibold hover:underline">Login / Sign Up</a>
+                <a href="#tracking-page" class="block text-center btn btn-primary w-full py-2.5">Track Shipment</a>
+            </div>
+        </div>
+    </div>
+    <main class="contact-us-page">
+
+        <section class="contact-hero animate-on-scroll">
+            <div class="hero-bg-element one"></div>
+            <div class="hero-bg-element two"></div>
+            <div class="container">
+                <h1>Let's Connect</h1>
+                <p class="lead">Your questions, ideas, and feedback are vital to us. Reach out, and let's build better logistics solutions, together.</p>
+                <a href="#contact-form-section" class="btn btn-primary">
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                        Send a Message
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <section class="contact-section contact-info-section bg-light">
+            <div class="container">
+                <h2>Our Contact Channels</h2>
+                <div class="contact-info-grid">
+                    <div class="info-card animate-on-scroll" style="transition-delay: 0.1s;">
+                        <div class="info-card-header">
+                            <div class="info-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.589 2 4 5.589 4 10c0 6.5 8 12 8 12s8-5.5 8-12c0-4.411-3.589-8-8-8zm0 12c-2.206 0-4-1.794-4-4s1.794-4 4-4 4 1.794 4 4-1.794 4-4 4z"/></svg>
+                            </div>
+                            <h4>Our Office</h4>
+                        </div>
+                        <p>BYTO Logistics Pvt. Ltd.<br>123 Cargo Lane, Transport Nagar<br>Jaipur, Rajasthan, 302012, India</p>
+                    </div>
+                    <div class="info-card animate-on-scroll" style="transition-delay: 0.2s;">
+                         <div class="info-card-header">
+                            <div class="info-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.579 14.231a14.613 14.613 0 00-3.055-3.055c-.51-.51-1.332-.51-1.842 0l-1.412 1.412a1 1 0 01-1.371-.353L6.62 8.353a1 1 0 01.353-1.371l1.412-1.412c.51-.51.51-1.332 0-1.842a14.613 14.613 0 00-3.055-3.055c-.51-.51-1.332-.51-1.842 0L2.586 2.586a2.988 2.988 0 000 4.228l10.176 10.176a2.988 2.988 0 004.228 0l1.414-1.414c.51-.51.51-1.332 0-1.842l-.001-.001z"/></svg>
+                            </div>
+                            <h4>Call Us</h4>
+                        </div>
+                        <p>For general inquiries or support, feel free to call us during business hours (Mon-Sat, 9 AM - 6 PM).</p>
+                        <a href="tel:+911412345678">+91-141-2345678</a>
+                    </div>
+                    <div class="info-card animate-on-scroll" style="transition-delay: 0.3s;">
+                        <div class="info-card-header">
+                            <div class="info-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                            </div>
+                            <h4>Email Us</h4>
+                        </div>
+                        <p>Send your questions or partnership proposals to our dedicated email address.</p>
+                        <a href="mailto:info@byto.com">info@byto.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section contact-form-section" id="contact-form-section">
+            <div class="container">
+                <h2>Send Us a Message Directly</h2>
+                <p class="contact-form-intro-text animate-on-scroll">
+                    We're eager to hear from you! Whether it's a query, a suggestion, or a partnership idea, drop us a line using the form below.
+                </p>
+                <div class="contact-form-wrapper">
+                    <div class="contact-form-layout">
+                        <div class="contact-form-details animate-on-scroll" style="transition-delay: 0.1s;">
+                            <h3>Have a Question or Proposal?</h3>
+                            <p>Our dedicated team will get back to you as soon as possible. We typically respond within 24-48 business hours. Your insights help us improve!</p>
+                            <p>For urgent matters, please call us directly. For tracking specific shipments, please use our dedicated <a href="/tracking">tracking page</a> for real-time updates.</p>
+                            <h4>Connect with Us</h4>
+                            <div class="social-links">
+                                <a href="#" title="BYTO on Twitter (X)" aria-label="BYTO on Twitter (X)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                </a>
+                                <a href="#" title="BYTO on LinkedIn" aria-label="BYTO on LinkedIn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zm-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.16v7.21h2.16v-3.6c0-.92.2-1.84 1.38-1.84 1.11 0 1.18.87 1.18 1.81v3.63h2.16zM6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68zm.21 10.03V10.4h-2.16v8.19h2.16z"/></svg>
+                                </a>
+                                <a href="mailto:info@byto.com" title="Email BYTO" aria-label="Email BYTO">
+                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <form id="contact-form" class="animate-on-scroll" style="transition-delay: 0.2s;" novalidate>
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="e.g., Rohan Sharma">
+                                <div class="error-message" id="name-error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="you@example.com">
+                                <div class="error-message" id="email-error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <input type="text" id="subject" name="subject" required placeholder="What is your message about?">
+                                <div class="error-message" id="subject-error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Your Message *</label>
+                                <textarea id="message" name="message" rows="6" required placeholder="Please type your detailed message here..."></textarea>
+                                <div class="error-message" id="message-error"></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="submit-form-btn">
+                                <span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2.002 9.5L4 10.333V5l17 7-17 7v-5.333L2.002 14.5v-5zM6 12.5v1.927l8.209-3.42L6 7.583v1.917l3.333 1.25L6 12.5z"/></svg>
+                                    Send Message
+                                </span>
+                            </button>
+                            <div class="form-submission-feedback" id="form-feedback"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section map-section">
+            <div class="container">
+                <h2 class="animate-on-scroll">Find Us Here</h2>
+                <div class="map-container-wrapper animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div id="contact-map">
+                        <div class="map-loading-skeleton">Loading map... Please wait.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section support-links-section bg-light">
+            <div class="container animate-on-scroll">
+                <h2>Still Need Help?</h2>
+                <p>Explore our frequently asked questions or start a live chat with our support team for immediate assistance.</p>
+                <div class="support-buttons">
+                    <a href="/faq" class="btn btn-outline btn-secondary">
+                        <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M12 17a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM12.5 7C12.5 6.72386 12.2761 6.5 12 6.5C10.6193 6.5 9.5 7.61929 9.5 9C9.5 9.27614 9.72386 9.5 10 9.5C10.2761 9.5 10.5 9.27614 10.5 9C10.5 8.17157 11.1716 7.5 12 7.5C12.8284 7.5 13.5 8.17157 13.5 9C13.5 9.82843 12.8284 10.5 12 10.5C11.7239 10.5 11.5 10.7239 11.5 11V13C11.5 13.2761 11.7239 13.5 12 13.5C12.2761 13.5 12.5 13.2761 12.5 13V11C13.8807 11 15 9.88071 15 8.5C15 7.67157 14.3284 7 13.5 7H12.5z"/></svg>
+                        Visit FAQ
+                        </span>
+                    </a>
+                    <button class="btn btn-primary" id="live-chat-btn-main">
+                        <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.103 0-2 .897-2 2v18l4-4h14c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zm-3 11H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        Start Live Chat
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <button class="fab-chat" id="fab-chat-btn" aria-label="Open Live Chat">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.103 0-2 .897-2 2v18l4-4h14c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zm-3 11H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </button>
+    </main>
+<div id="footer"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+    <script>
+
+fetch("header.html")
+        .then(res => res.text())
+        .then(data => document.getElementById("header").innerHTML = data);
+
+    fetch("footer.html")
+        .then(res => res.text())
+        .then(data => document.getElementById("footer").innerHTML = data);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.history.scrollRestoration) {
+            window.history.scrollRestoration = 'manual';
+        }
+        // CRITICAL FIX: Ensure page loads at the top by default
+        setTimeout(() => { // Use timeout to ensure it runs after any browser auto-scroll
+             window.scrollTo(0, 0);
+        }, 0);
+
+
+        console.log("Contact Us Page Loaded - Polished V3 - Fixes");
+
+        const heroCta = document.querySelector('.contact-hero .btn-primary');
+        const formSectionAnchor = document.getElementById('contact-form-section');
+        if (heroCta && formSectionAnchor) {
+            heroCta.addEventListener('click', (e) => {
+                e.preventDefault();
+                formSectionAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const submitBtn = document.getElementById('submit-form-btn');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                if (!validateForm()) {
+                    showFormFeedback('Please correct the errors in the form.', 'error');
+                    const firstInvalid = contactForm.querySelector('.invalid');
+                    if (firstInvalid) firstInvalid.focus();
+                    return;
+                }
+                setButtonLoading(submitBtn, true, 'Sending...');
+                try {
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    showFormFeedback('Your message has been sent successfully! We\'ll get back to you soon.', 'success');
+                    contactForm.reset();
+                    contactForm.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+                    contactForm.querySelectorAll('.error-message.visible').forEach(el => el.classList.remove('visible'));
+                } catch (error) {
+                    console.error('Form submission error:', error);
+                    showFormFeedback('Sorry, there was an issue sending your message. Please try again later.', 'error');
+                } finally {
+                    setButtonLoading(submitBtn, false, 'Send Message');
+                }
+            });
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = contactForm.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                const errorEl = document.getElementById(`${field.id}-error`);
+                field.classList.remove('invalid');
+                if (errorEl) {
+                     errorEl.textContent = '';
+                     errorEl.classList.remove('visible');
+                }
+
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('invalid');
+                    if (errorEl) {
+                        errorEl.textContent = 'This field is required.';
+                        errorEl.classList.add('visible');
+                    }
+                } else if (field.type === 'email' && !isValidEmail(field.value)) {
+                    isValid = false;
+                    field.classList.add('invalid');
+                     if (errorEl) {
+                        errorEl.textContent = 'Please enter a valid email address.';
+                        errorEl.classList.add('visible');
+                    }
+                }
+            });
+            return isValid;
+        }
+
+        function isValidEmail(email) {
+            return /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/.test(email);
+        }
+
+        function showFormFeedback(message, type) {
+            if (formFeedback) {
+                formFeedback.textContent = message;
+                formFeedback.className = 'form-submission-feedback';
+                formFeedback.classList.add(type, 'visible');
+                formFeedback.setAttribute('tabindex', '-1');
+                formFeedback.focus();
+
+                setTimeout(() => {
+                    formFeedback.classList.remove('visible');
+                    formFeedback.removeAttribute('tabindex');
+                }, 5000);
+            }
+        }
+
+        function setButtonLoading(button, isLoading, loadingText = 'Sending...') {
+            if (!button) return;
+            // Ensure originalHTML is captured correctly, especially with SVG
+            if (!button.dataset.originalHTML) {
+                button.dataset.originalHTML = button.innerHTML;
+            }
+
+            if (isLoading) {
+                button.disabled = true;
+                // Make sure the loading text is also within a span for z-index consistency
+                button.innerHTML = `
+                    <span class="spinner-inline"></span>
+                    <span style="position: relative; z-index: 2;">${loadingText}</span>
+                `;
+            } else {
+                button.disabled = false;
+                button.innerHTML = button.dataset.originalHTML;
+            }
+        }
+
+
+         const styleSheet = document.styleSheets[0];
+         if (styleSheet) {
+             try {
+                 let spinnerRuleExists = false;
+                 for (let i = 0; i < styleSheet.cssRules.length; i++) {
+                     if (styleSheet.cssRules[i].selectorText === '.spinner-inline') spinnerRuleExists = true;
+                 }
+                 if (!spinnerRuleExists) {
+                     styleSheet.insertRule(`
+                         .spinner-inline {
+                             width: 1em; height: 1em;
+                             border: 2px solid currentColor;
+                             border-right-color: transparent;
+                             border-radius: 50%;
+                             display: inline-block;
+                             animation: spin 0.6s linear infinite;
+                             margin-right: 8px;
+                             vertical-align: text-bottom;
+                         }
+                     `, styleSheet.cssRules.length);
+                     if (!Array.from(styleSheet.cssRules).some(rule => rule.name === 'spin')) {
+                        styleSheet.insertRule(`@keyframes spin { to { transform: rotate(360deg); } }`, styleSheet.cssRules.length);
+                     }
+                 }
+             } catch (e) { console.warn("Could not insert spinner CSS rules:", e); }
+         }
+
+
+        const mapElement = document.getElementById('contact-map');
+        if (mapElement && typeof L !== 'undefined') {
+            try {
+                const bytoCoords = [26.9124, 75.7873]; // Jaipur
+                const map = L.map('contact-map', {
+                    scrollWheelZoom: false,
+                    attributionControl: false
+                }).setView(bytoCoords, 15);
+
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                    maxZoom: 19
+                }).addTo(map);
+
+                const bytoIcon = L.divIcon({
+                    className: 'byto-map-icon',
+                    iconSize: [36, 36],
+                    iconAnchor: [18, 36],
+                    popupAnchor: [0, -38]
+                });
+
+                L.marker(bytoCoords, {icon: bytoIcon}).addTo(map)
+                    .bindPopup("<b>BYTO Logistics HQ</b><br>123 Cargo Lane, Transport Nagar<br>Jaipur, Rajasthan")
+                    .openPopup();
+
+                map.on('focus', () => map.scrollWheelZoom.enable());
+                map.on('blur', () => map.scrollWheelZoom.disable());
+                mapElement.addEventListener('click', () => map.scrollWheelZoom.enable());
+
+            } catch (e) {
+                console.error("Error initializing Leaflet map:", e);
+                mapElement.innerHTML = '<div class="map-loading-skeleton">Sorry, the map could not be loaded.</div>';
+            }
+        } else if (mapElement) {
+             mapElement.innerHTML = '<div class="map-loading-skeleton">Map library not loaded.</div>';
+        }
+
+        const fabChatBtn = document.getElementById('fab-chat-btn');
+        const mainChatBtn = document.getElementById('live-chat-btn-main');
+
+        function openChatWidget() {
+            console.log("Live Chat Widget Opened (Simulated)");
+            alert("Live Chat: Our agents are ready to help! (This is a simulation)");
+        }
+        if (fabChatBtn) fabChatBtn.addEventListener('click', openChatWidget);
+        if (mainChatBtn) mainChatBtn.addEventListener('click', openChatWidget);
+
+
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        animatedElements.forEach(el => {
+            observer.observe(el);
+        });
+
+    });
+    </script>
+</body>
+</html>

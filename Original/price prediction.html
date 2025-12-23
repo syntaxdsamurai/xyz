@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYTO - Price Prediction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffaf5; /* Main background */
+            color: #333333; /* byto-dark-text */
+        }
+        .hero-gradient {
+            background-image: linear-gradient(135deg, #fffaf5 0%, #ffddc1 60%, #ff914d 100%);
+        }
+        .byto-orange-bg {
+            background-color: #ff914d;
+        }
+        .byto-orange-text {
+            color: #ff914d;
+        }
+        .byto-orange-border {
+            border-color: #ff914d;
+        }
+        .byto-orange-hover:hover {
+            background-color: #ffa94d;
+        }
+        .byto-dark-text {
+            color: #333333;
+        }
+        .byto-medium-text {
+            color: #555555;
+        }
+        .byto-light-text {
+            color: #777777;
+        }
+        .byto-error-text {
+            color: #dc3545;
+        }
+        .byto-input-group {
+            position: relative;
+        }
+        .byto-input-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+        .byto-input {
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            padding: 0.875rem 1rem 0.875rem 2.5rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            width: 100%;
+            appearance: none;
+            background-color: #ffffff;
+        }
+        .byto-input:focus {
+            border-color: #ff914d;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 145, 77, 0.25);
+        }
+        .byto-select-arrow {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #6b7280;
+        }
+        .byto-btn {
+            padding: 0.875rem 1.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .byto-btn-filled {
+            background-color: #ff914d;
+            color: white;
+            box-shadow: 0 4px 6px rgba(255, 145, 77, 0.2);
+        }
+        .byto-btn-filled:hover {
+            background-color: #ffa94d;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(255, 145, 77, 0.3);
+        }
+        .byto-btn-outline {
+            border: 2px solid #ff914d;
+            color: #ff914d;
+        }
+        .byto-btn-outline:hover {
+            background-color: rgba(255, 145, 77, 0.05);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(255, 145, 77, 0.25); 
+            padding: 2rem;
+            transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .card:hover {
+             box-shadow: 0 8px 25px rgba(255, 145, 77, 0.3); 
+             transform: translateY(-3px); 
+        }
+
+        .quote-result-card.active {
+             box-shadow: 0 0 30px rgba(255, 145, 77, 0.4), 0 8px 20px rgba(255, 145, 77, 0.25);
+        }
+
+        .orange-accordion-shadow {
+            background-color: #ffffff; 
+            border-radius: 0.75rem; 
+            border: 1px solid #e5e7eb; 
+            box-shadow: 0 5px 15px rgba(255, 145, 77, 0.2); 
+            transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+            overflow: hidden; 
+        }
+        .orange-accordion-shadow:hover {
+            box-shadow: 0 8px 25px rgba(255, 145, 77, 0.25); 
+            transform: translateY(-3px); 
+        }
+        .accordion-item.open .accordion-question { 
+            background-color: #fff8f2;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0;
+        }
+        .accordion-content.open {
+            max-height: 500px;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+            opacity: 1;
+        }
+        .loader {
+            border: 5px solid #ffe8d9;
+            border-top: 5px solid #ff914d;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 0.8s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .calculator-section-bg {
+            background-color: #fdf6f0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffe8d9' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* SVG styles */
+        .truck-body-color { fill: #daece9; } /* Main body color - soft blue/teal */
+        .truck-accent-color { fill: #ff914d; } /* BYTO Orange */
+        .truck-dark-grey { fill: #4a5568; } /* Dark grey for tires, chassis */
+        .truck-medium-grey { fill: #a0aec0; } /* Medium grey for hubcaps, details */
+        .truck-light-grey { fill: #e2e8f0; } /* Light grey for windows, grille */
+        .truck-white { fill: #ffffff; }
+        .truck-shadow { fill: #000000; fill-opacity: 0.1; }
+
+        .price-tag-main { fill: #ff914d; }
+        .price-tag-text { fill: #ffffff; }
+        
+        .speed-line { stroke: #ff914d; stroke-width: 2.5; stroke-linecap: round; opacity: 0.7; animation: dash 1.8s linear infinite; }
+        @keyframes dash { 
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -70; } /* Increased for more noticeable movement */
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+  <header id="main-header" class="sticky top-0 z-50 bg-transparent" style="height: 75px;">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <a href="#" class="text-3xl font-bold byto-orange-text" style="font-family: 'Poppins', sans-serif; font-weight: 800;">BYTO</a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="#" class="text-base text-text-primary hover:text-byto-orange active-link">Home</a>
+                <a href="#solutions" class="text-base text-text-primary hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="text-base text-text-primary hover:text-byto-orange">About BYTO</a>
+                <a href="regpage.html" class="text-base text-text-primary hover:text-byto-orange">For Partners</a>
+                <a href="ContactUs.html" class="text-base text-text-primary hover:text-byto-orange">Support</a>
+            </nav>
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="SignUp.html" class="text-base text-text-primary hover:text-byto-orange">Login</a>
+                <a href="Tracking.html" class="btn btn-primary text-sm">Track Shipment</a>
+            </div>
+            <div class="lg:hidden">
+                <button id="mobile-menu-button" aria-label="Open menu" class="text-text-primary hover:text-byto-orange focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 transform -translate-x-full lg:hidden transition-transform duration-300 ease-in-out">
+        <div class="fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm" id="mobile-sidebar-overlay"></div>
+        <div class="relative w-72 max-w-[calc(100%-3rem)] h-full bg-[var(--bg-page-primary)] shadow-xl p-6">
+            <div class="flex items-center justify-between mb-8">
+                <a href="#" class="text-2xl font-extrabold byto-orange-text">BYTO</a>
+                <button id="close-sidebar-button" aria-label="Close menu" class="text-text-secondary hover:text-byto-orange">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-3">
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Home</a>
+                <a href="#solutions" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">About BYTO</a>
+                <a href="#partners" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">For Partners</a>
+                <a href="#support" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Support</a>
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">My Profile</a>
+            </nav>
+            <div class="mt-10 pt-6 border-t border-[var(--border-color)] space-y-4">
+                <a href="#" class="block text-center text-byto-orange font-semibold hover:underline">Login / Sign Up</a>
+                <a href="#tracking-page" class="block text-center btn btn-primary w-full py-2.5">Track Shipment</a>
+            </div>
+        </div>
+    </div>
+    <section class="hero-gradient py-16 md:py-24 overflow-hidden">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-center md:text-left mb-12 md:mb-0 z-10">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold byto-dark-text mb-6 leading-tight">
+                        Estimate Your <span class="byto-orange-text">Shipping Cost</span> Instantly
+                    </h1>
+                    <p class="text-lg md:text-xl byto-medium-text mb-10">
+                        Get transparent, real-time quotes for your logistics needs. Simple, fast, and reliable.
+                    </p>
+                    <button id="calculateNowBtn" class="byto-btn byto-btn-filled text-lg shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Calculate Now
+                    </button>
+                </div>
+                <div class="md:w-1/2 flex justify-center md:justify-end relative mt-8 md:mt-0">
+                    <svg width="420" height="300" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl h-auto">
+                        <line class="speed-line" x1="10" y1="190" x2="70" y2="190" stroke-dasharray="20, 15" />
+                        <line class="speed-line" x1="20" y1="215" x2="80" y2="215" stroke-dasharray="20, 15" style="animation-delay: -0.6s;"/>
+                        <line class="speed-line" x1="30" y1="240" x2="90" y2="240" stroke-dasharray="20, 15" style="animation-delay: -1.2s;"/>
+
+                        <ellipse cx="230" cy="275" rx="130" ry="18" class="truck-shadow" />
+
+                        <path d="M120 110 
+                                 h 180 
+                                 a 10 10 0 0 1 10 10 
+                                 v 110 
+                                 a 10 10 0 0 1 -10 10 
+                                 h -180 
+                                 a 10 10 0 0 1 -10 -10 
+                                 v -110 
+                                 a 10 10 0 0 1 10 -10 Z" class="truck-body-color" />
+                        <rect x="118" y="108" width="204" height="144" rx="12" class="truck-body-color" style="stroke: #b0d9d3; stroke-width:1.5;" />
+
+
+                        <path d="M290 120 
+                                 h 50 
+                                 q 15 0 20 15 
+                                 l 15 35 
+                                 v 60 
+                                 q 0 10 -10 10 
+                                 h -75 Z" class="truck-body-color" style="stroke: #b0d9d3; stroke-width:1.5;" />
+                        
+                        <path d="M300 125 
+                                 h 30 
+                                 q 5 0 8 5 
+                                 l 12 30 
+                                 v 30 
+                                 h -50 Z" class="truck-light-grey" opacity="0.9"/>
+                        <path d="M310 130 l 25 5 l -5 20 l -25 -5 Z" fill="white" opacity="0.2"/>
+
+
+                        <path d="M305 175 
+                                 h 25 
+                                 v 30 
+                                 h -25 
+                                 q -5 0 -5 -5 
+                                 v -20 
+                                 q 0 -5 5 -5 Z" class="truck-light-grey" opacity="0.7"/>
+                        
+                        <line x1="300" y1="165" x2="300" y2="230" style="stroke:#a8cfc9; stroke-width:1;"/>
+                        <rect x="305" y="200" width="8" height="4" rx="1" class="truck-dark-grey" opacity="0.6"/> <rect x="140" y="150" width="100" height="40" rx="5" class="truck-accent-color"/>
+                        <text x="190" y="177" font-family="Poppins, sans-serif" font-size="20" font-weight="bold" fill="#FFF" text-anchor="middle">BYTO</text>
+
+                        <rect x="110" y="240" width="220" height="15" rx="3" class="truck-dark-grey" />
+
+                        <circle cx="160" cy="245" r="30" class="truck-dark-grey" />
+                        <circle cx="160" cy="245" r="15" class="truck-medium-grey" />
+                        <circle cx="160" cy="245" r="5" class="truck-dark-grey" opacity="0.7"/>
+                        <circle cx="305" cy="245" r="30" class="truck-dark-grey" />
+                        <circle cx="305" cy="245" r="15" class="truck-medium-grey" />
+                        <circle cx="305" cy="245" r="5" class="truck-dark-grey" opacity="0.7"/>
+
+                        <rect x="355" y="190" width="30" height="50" rx="5" class="truck-body-color" style="stroke: #b0d9d3; stroke-width:1;" />
+                        <rect x="360" y="195" width="20" height="8" rx="2" class="truck-light-grey" />
+                        <rect x="360" y="208" width="20" height="8" rx="2" class="truck-light-grey" />
+                        <rect x="360" y="221" width="20" height="8" rx="2" class="truck-light-grey" />
+                        
+                        <rect x="365" y="170" width="15" height="10" rx="3" class="truck-white" />
+                        <rect x="367" y="172" width="11" height="6" rx="2" class="truck-accent-color" opacity="0.7"/>
+
+                        <rect x="280" y="155" width="5" height="20" rx="2" class="truck-dark-grey" opacity="0.8" />
+                        <ellipse cx="278" cy="150" rx="8" ry="5" class="truck-dark-grey" opacity="0.8" />
+
+
+                        <g transform="translate(320 40) rotate(15)">
+                            <path d="M0 0 L70 0 L90 25 L70 50 L0 50 Q-15 25 0 0 Z" class="price-tag-main" style="filter: drop-shadow(3px 3px 4px rgba(0,0,0,0.15));"/>
+                            <text x="40" y="32" font-family="Poppins, sans-serif" font-size="22" font-weight="bold" class="price-tag-text" text-anchor="middle">₹</text>
+                            <circle cx="10" cy="25" r="6" fill="#fffaf5" stroke="#ff914d" stroke-width="0.5"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator-section" class="py-20 md:py-28 calculator-section-bg">
+        <div class="container mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold byto-dark-text text-center mb-6">Predict Your Shipment Cost</h2>
+            <p class="text-center byto-medium-text text-lg mb-16 max-w-2xl mx-auto">Enter your shipment details below to get an instant and transparent price estimate.</p>
+            
+            <div class="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
+                <div class="card w-full lg:w-3/5"> 
+                    <form id="priceCalculatorForm" class="space-y-6">
+                        <div>
+                            <label for="vehicleType" class="block text-sm font-semibold byto-medium-text mb-2">Vehicle Type</label>
+                            <div class="byto-input-group">
+                                <span class="byto-input-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"></path><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path></svg>
+                                </span>
+                                <select id="vehicleType" name="vehicleType" class="byto-input" aria-label="Select Vehicle Type">
+                                    <option value="">Select Vehicle</option>
+                                    <option value="tata_ace">Tata Ace / Chota Hathi</option>
+                                    <option value="pickup_8ft">Pickup 8ft</option>
+                                    <option value="truck_14ft">Eicher 14ft</option>
+                                    <option value="truck_17ft">Eicher 17ft</option>
+                                    <option value="truck_19ft">Tata 19ft</option>
+                                </select>
+                                <span class="byto-select-arrow">
+                                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="weight" class="block text-sm font-semibold byto-medium-text mb-2">Weight (in kg)</label>
+                                <div class="byto-input-group">
+                                    <span class="byto-input-icon">
+                                       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 8a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm0 4a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1z" clip-rule="evenodd"></path></svg>
+                                    </span>
+                                    <input type="number" id="weight" name="weight" placeholder="e.g., 500" class="byto-input" aria-label="Enter Weight in kilograms">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="distance" class="block text-sm font-semibold byto-medium-text mb-2">Distance (in km)</label>
+                                <div class="byto-input-group">
+                                    <span class="byto-input-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12 1.586l-4 4v12.828l4-4V1.586zM10 0a1 1 0 01.707.293l4 4a1 1 0 010 1.414L10.707 10H18a1 1 0 110 2h-7.293l4 4a1 1 0 010 1.414l-4 4A1 1 0 0110 20V0zM6 10a1 1 0 01-1-1V3a1 1 0 112 0v6a1 1 0 01-1 1z" clip-rule="evenodd"></path></svg>
+                                    </span>
+                                    <input type="number" id="distance" name="distance" placeholder="e.g., 150" class="byto-input" aria-label="Enter Distance in kilometers">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold byto-medium-text mb-2">Route (Optional Map Input)</label>
+                            <div id="mapPlaceholder" class="h-56 bg-gray-100 rounded-xl flex flex-col items-center justify-center byto-light-text border-2 border-dashed border-gray-300 hover:border-orange-300 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 16.382V5.618a1 1 0 00-1.447-.894L15 7m0 10V7m0 10h.01" />
+                                </svg>
+                                Interactive Map Coming Soon
+                                <p class="text-xs mt-1">Select pickup & drop for precise distance</p>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="getQuoteBtn" class="byto-btn byto-btn-filled w-full text-lg mt-8">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 0v6m0-6L9 13" />
+                            </svg>
+                            Get My Quote
+                        </button>
+                    </form>
+                </div>
+
+                <div class="w-full lg:w-2/5 space-y-8"> 
+                    <div id="quoteResultCard" class="card quote-result-card hidden">
+                        <h3 class="text-2xl font-semibold byto-dark-text mb-6 text-center">Your Estimated Quote</h3>
+                        <div id="loader" class="loader hidden my-8"></div>
+                        <div id="quoteDisplay" class="text-center">
+                            <p class="text-5xl font-extrabold byto-orange-text mb-4" id="estimatedPrice">₹0</p>
+                            <div id="costBreakdown" class="text-left text-sm byto-medium-text space-y-2 mb-8 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                                <p class="flex justify-between"><span>Base Fare:</span> <strong id="baseFare">₹0</strong></p>
+                                <p class="flex justify-between"><span>Distance Charge:</span> <strong id="distanceCharge">₹0</strong></p>
+                                <p class="flex justify-between"><span>Weight Surcharge:</span> <strong id="weightSurcharge">₹0</strong></p>
+                                <p class="flex justify-between"><span>Taxes & Fees (est.):</span> <strong id="taxes">₹0</strong></p>
+                            </div>
+                            <button class="byto-btn byto-btn-filled w-full mb-4 text-base">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                Book Now
+                            </button>
+                            <button id="saveQuoteBtn" class="byto-btn byto-btn-outline w-full text-base">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                                Save Quote
+                            </button>
+                        </div>
+                        <div id="apiError" class="byto-error-text hidden mt-6 text-center p-4 bg-red-50 border border-red-200 rounded-lg">
+                            <p class="font-medium">Oops! Something went wrong.</p>
+                            <p id="apiErrorMessage" class="text-sm">Could not calculate quote. Please check your inputs or try again.</p>
+                            <button id="tryAgainBtn" class="byto-btn byto-btn-outline border-red-500 text-red-500 hover:bg-red-50 mt-3 text-sm py-2 px-4">Try Again</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="text-xl font-semibold byto-dark-text mb-4">Visual Cost Breakdown</h3>
+                        <div id="chartPlaceholder" class="h-64 bg-gray-100 rounded-xl flex flex-col items-center justify-center byto-light-text border-2 border-dashed border-gray-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                            </svg>
+                            Interactive Chart (Nivo.js) Coming Soon
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-28 bg-white">
+        <div class="container mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold byto-dark-text text-center mb-6">Common Questions</h2>
+            <p class="text-center byto-medium-text text-lg mb-16 max-w-2xl mx-auto">Find quick answers to your pricing-related queries and understand how BYTO works.</p>
+            <div class="max-w-3xl mx-auto space-y-5">
+                <div class="accordion-item orange-accordion-shadow">
+                    <button class="accordion-question w-full text-left p-5 md:p-6 flex justify-between items-center byto-medium-text hover:bg-orange-50/50 transition duration-300">
+                        <span class="font-semibold text-base md:text-lg flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 byto-orange-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                            How is the price calculated?
+                        </span>
+                        <svg class="accordion-icon w-6 h-6 byto-orange-text transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content bg-orange-50/30 px-6 byto-medium-text text-sm md:text-base leading-relaxed">
+                        <p>Our pricing is primarily based on vehicle type, distance, and weight of the shipment. Additional factors like tolls, specific handling requirements, or urgent delivery requests might also influence the final cost. We aim for transparency, and the detailed breakdown will show all components.</p>
+                    </div>
+                </div>
+                <div class="accordion-item orange-accordion-shadow">
+                     <button class="accordion-question w-full text-left p-5 md:p-6 flex justify-between items-center byto-medium-text hover:bg-orange-50/50 transition duration-300">
+                        <span class="font-semibold text-base md:text-lg flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 byto-orange-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            Are there any hidden charges?
+                        </span>
+                        <svg class="accordion-icon w-6 h-6 byto-orange-text transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content bg-orange-50/30 px-6 byto-medium-text text-sm md:text-base leading-relaxed">
+                        <p>No, BYTO believes in transparent pricing. The quote you receive will include all standard charges. Any potential additional costs (e.g., waiting charges beyond a certain limit, specific permits for restricted areas) will be communicated upfront if applicable to your shipment.</p>
+                    </div>
+                </div>
+                <div class="accordion-item orange-accordion-shadow">
+                     <button class="accordion-question w-full text-left p-5 md:p-6 flex justify-between items-center byto-medium-text hover:bg-orange-50/50 transition duration-300">
+                        <span class="font-semibold text-base md:text-lg flex items-center">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 byto-orange-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.755 4 3.92C16 13.09 14.828 15 12 15c-1.105 0-2.08-.347-2.828-.94M7 12H4m4 4H4m4-8H4" /></svg>
+                            Can I get a quote for multiple stops?
+                        </span>
+                        <svg class="accordion-icon w-6 h-6 byto-orange-text transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content bg-orange-50/30 px-6 byto-medium-text text-sm md:text-base leading-relaxed">
+                        <p>Currently, our online price estimator is designed for single pickup and single drop-off points. For multi-stop shipments or complex logistics requirements, please contact our support team or use the "Book Now" feature to discuss your needs, and we'll provide a custom quote.</p>
+                    </div>
+                </div>
+                 <div class="accordion-item orange-accordion-shadow">
+                    <button class="accordion-question w-full text-left p-5 md:p-6 flex justify-between items-center byto-medium-text hover:bg-orange-50/50 transition duration-300">
+                        <span class="font-semibold text-base md:text-lg flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 byto-orange-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                            How accurate is the online estimate?
+                        </span>
+                        <svg class="accordion-icon w-6 h-6 byto-orange-text transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content bg-orange-50/30 px-6 byto-medium-text text-sm md:text-base leading-relaxed">
+                        <p>The online estimate is highly accurate for standard shipments based on the information you provide. Final prices are confirmed upon booking and may vary slightly if shipment details (like weight or dimensions) differ significantly from the initial input or if unforeseen circumstances arise (e.g., road closures requiring major detours).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+<div id="footer"></div>
+
+    <script>
+        fetch("header.html")
+        .then(res => res.text())
+        .then(data => document.getElementById("header").innerHTML = data);
+
+    fetch("footer.html")
+        .then(res => res.text())
+        .then(data => document.getElementById("footer").innerHTML = data);
+        // Smooth scroll for "Calculate Now" button
+        const calculateNowBtn = document.getElementById('calculateNowBtn');
+        const calculatorSection = document.getElementById('calculator-section');
+        if (calculateNowBtn && calculatorSection) {
+            calculateNowBtn.addEventListener('click', () => {
+                calculatorSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.accordion-item');
+        faqItems.forEach(item => {
+            const questionButton = item.querySelector('.accordion-question');
+            const content = item.querySelector('.accordion-content');
+            const icon = questionButton.querySelector('.accordion-icon');
+
+            questionButton.addEventListener('click', () => {
+                const isOpen = content.classList.contains('open');
+
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.querySelector('.accordion-content').classList.remove('open');
+                        otherItem.querySelector('.accordion-icon').classList.remove('rotate-180');
+                    }
+                });
+                
+                if (isOpen) {
+                    content.classList.remove('open');
+                    icon.classList.remove('rotate-180');
+                } else {
+                    content.classList.add('open');
+                    icon.classList.add('rotate-180');
+                }
+                item.classList.toggle('open', !isOpen);
+            });
+        });
+
+        // Price Calculator Form Submission
+        const priceForm = document.getElementById('priceCalculatorForm');
+        const quoteResultCard = document.getElementById('quoteResultCard');
+        const estimatedPriceEl = document.getElementById('estimatedPrice');
+        const baseFareEl = document.getElementById('baseFare');
+        const distanceChargeEl = document.getElementById('distanceCharge');
+        const weightSurchargeEl = document.getElementById('weightSurcharge');
+        const taxesEl = document.getElementById('taxes');
+        const loader = document.getElementById('loader');
+        const quoteDisplay = document.getElementById('quoteDisplay');
+        const apiError = document.getElementById('apiError');
+        const apiErrorMessage = document.getElementById('apiErrorMessage');
+        const tryAgainBtn = document.getElementById('tryAgainBtn');
+
+        if (priceForm) {
+            priceForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                quoteResultCard.classList.remove('hidden');
+                quoteResultCard.classList.remove('active'); 
+                quoteDisplay.classList.add('hidden');
+                apiError.classList.add('hidden');
+                loader.classList.remove('hidden');
+
+                quoteResultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    
+                    const vehicleType = document.getElementById('vehicleType').value;
+                    const weight = parseFloat(document.getElementById('weight').value) || 0;
+                    const distance = parseFloat(document.getElementById('distance').value) || 0;
+
+                    if (!vehicleType || weight <= 0 || distance <= 0) {
+                        apiError.classList.remove('hidden');
+                        apiErrorMessage.textContent = "Please fill in all fields with valid values (e.g., weight > 0, distance > 0).";
+                        return;
+                    }
+                    
+                    let base = 0;
+                    let perKm = 0;
+                    let perKg = 0;
+
+                    switch(vehicleType) {
+                        case 'tata_ace': base = 350; perKm = 12; perKg = 0.3; break;
+                        case 'pickup_8ft': base = 700; perKm = 18; perKg = 0.4; break;
+                        case 'truck_14ft': base = 1200; perKm = 25; perKg = 0.5; break;
+                        case 'truck_17ft': base = 1500; perKm = 28; perKg = 0.55; break;
+                        case 'truck_19ft': base = 1800; perKm = 32; perKg = 0.6; break;
+                        default: 
+                            apiError.classList.remove('hidden');
+                            apiErrorMessage.textContent = "Invalid vehicle type selected.";
+                            return;
+                    }
+
+                    const distCharge = distance * perKm;
+                    const wtSurcharge = weight * perKg;
+                    const subTotal = base + distCharge + wtSurcharge;
+                    const taxAmount = subTotal * 0.05; 
+                    const total = subTotal + taxAmount;
+
+                    estimatedPriceEl.textContent = `₹${total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    baseFareEl.textContent = `₹${base.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    distanceChargeEl.textContent = `₹${distCharge.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    weightSurchargeEl.textContent = `₹${wtSurcharge.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    taxesEl.textContent = `₹${taxAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    
+                    quoteDisplay.classList.remove('hidden');
+                    quoteResultCard.classList.add('active');
+
+                }, 1500); 
+            });
+        }
+        
+        if (tryAgainBtn) {
+            tryAgainBtn.addEventListener('click', () => {
+                if(priceForm) priceForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+            });
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYTO Logistics Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffaf5; /* Light, warm background */
+            color: #333333; /* Default text color */
+        }
+        .byto-orange {
+            color: #ff914d;
+        }
+        .byto-orange-bg {
+            background-color: #ff914d;
+        }
+        .byto-orange-bg-hover:hover {
+            background-color: #ffa94d; /* Brighter orange for hover */
+        }
+        .byto-orange-border {
+            border-color: #ff914d;
+        }
+        .byto-orange-outline-btn {
+            border: 2px solid #ff914d;
+            color: #ff914d;
+            transition: all 0.3s ease;
+        }
+        .byto-orange-outline-btn:hover {
+            background-color: #ff914d;
+            color: white;
+        }
+        .byto-text-primary {
+            color: #333333;
+        }
+        .byto-text-secondary {
+            color: #666666;
+        }
+        .byto-text-placeholder {
+            color: #999999;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .stagger-fade-in > * {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        /* Modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 100; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.65); /* Slightly darker overlay for more focus */
+            padding-top: 50px; 
+        }
+        .modal-content {
+            background-color: #ffffff;
+            margin: 5% auto; 
+            padding: 28px;
+            border: none; 
+            width: 90%; 
+            max-width: 720px; /* Slightly wider for better article reading */
+            border-radius: 12px; /* Softer corners */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* Refined shadow */
+            position: relative;
+            animation: slideInModal 0.35s ease-out;
+        }
+
+        @keyframes slideInModal {
+            from {transform: translateY(-40px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+
+        .close-button {
+            color: #888;
+            font-size: 28px;
+            font-weight: normal; /* Lighter weight */
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            transition: color 0.2s ease;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .full-post-content p {
+            margin-bottom: 1.15rem; /* Adjusted spacing */
+            line-height: 1.75; /* Improved readability */
+            font-size: 1rem; /* Standard body size for modal */
+        }
+        .section-title {
+             text-shadow: 0px 1px 1px rgba(0,0,0,0.03);
+        }
+        .card-top-accent {
+            border-top: 1px solid #ff914d; /* Further reduced border thickness for elegance */
+        }
+    </style>
+</head>
+<body class="text-byto-text-primary">
+  <header id="main-header" class="sticky top-0 z-50 bg-transparent" style="height: 75px;">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <a href="#" class="text-3xl font-bold byto-orange-text" style="font-family: 'Poppins', sans-serif; font-weight: 800;">BYTO</a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="#" class="text-base text-text-primary hover:text-byto-orange active-link">Home</a>
+                <a href="#solutions" class="text-base text-text-primary hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="text-base text-text-primary hover:text-byto-orange">About BYTO</a>
+                <a href="regpage.html" class="text-base text-text-primary hover:text-byto-orange">For Partners</a>
+                <a href="ContactUs.html" class="text-base text-text-primary hover:text-byto-orange">Support</a>
+            </nav>
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="SignUp.html" class="text-base text-text-primary hover:text-byto-orange">Login</a>
+                <a href="Tracking.html" class="btn btn-primary text-sm">Track Shipment</a>
+            </div>
+            <div class="lg:hidden">
+                <button id="mobile-menu-button" aria-label="Open menu" class="text-text-primary hover:text-byto-orange focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 transform -translate-x-full lg:hidden transition-transform duration-300 ease-in-out">
+        <div class="fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm" id="mobile-sidebar-overlay"></div>
+        <div class="relative w-72 max-w-[calc(100%-3rem)] h-full bg-[var(--bg-page-primary)] shadow-xl p-6">
+            <div class="flex items-center justify-between mb-8">
+                <a href="#" class="text-2xl font-extrabold byto-orange-text">BYTO</a>
+                <button id="close-sidebar-button" aria-label="Close menu" class="text-text-secondary hover:text-byto-orange">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-3">
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Home</a>
+                <a href="#solutions" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Our Solutions</a>
+                <a href="#about-byto" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">About BYTO</a>
+                <a href="#partners" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">For Partners</a>
+                <a href="#support" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">Support</a>
+                <a href="#" class="block py-2.5 px-3 rounded-md text-text-primary font-medium hover:bg-[var(--byto-orange-light)] hover:text-byto-orange">My Profile</a>
+            </nav>
+            <div class="mt-10 pt-6 border-t border-[var(--border-color)] space-y-4">
+                <a href="#" class="block text-center text-byto-orange font-semibold hover:underline">Login / Sign Up</a>
+                <a href="#tracking-page" class="block text-center btn btn-primary w-full py-2.5">Track Shipment</a>
+            </div>
+        </div>
+    </div>
+    <div class="container mx-auto px-4 py-10 md:py-16">
+
+        <section id="hero" class="text-center py-16 md:py-20 fade-in-section" style="animation-delay: 0.1s;">
+            <h1 class="text-4xl md:text-5xl font-bold text-byto-text-primary mb-5 section-title">Logistics Insights</h1>
+            <p class="text-lg md:text-xl text-byto-text-secondary mb-10 max-w-2xl mx-auto">Tips, trends, and updates from BYTO to help you navigate the world of logistics with ease.</p>
+            <a href="#recent-posts" class="inline-block byto-orange-bg text-white font-semibold py-3.5 px-10 rounded-lg text-lg byto-orange-bg-hover transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                Read Latest Posts
+            </a>
+        </section>
+
+        <section id="recent-posts" class="py-12 md:py-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-byto-text-primary text-center mb-14 section-title fade-in-section" style="animation-delay: 0.3s;">Recent Posts</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 stagger-fade-in">
+                <div class="blog-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1.5 card-top-accent" style="animation-delay: 0.5s;" data-post-id="1">
+                    <img src="https://placehold.co/600x360/FFF1D5/333333?text=Optimizing+Routes" alt="Optimized delivery routes" class="w-full h-52 object-cover article-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-byto-text-primary mb-2.5 article-title">Optimizing Your Delivery Routes for Maximum Efficiency</h3>
+                        <p class="text-byto-text-secondary text-sm mb-4 article-excerpt">Discover strategies to streamline your logistics operations by optimizing delivery routes, saving time and fuel.</p>
+                        <p class="text-byto-text-placeholder text-xs mb-5">Published on May 20, 2025</p>
+                        <div class="mt-auto">
+                            <a href="#" class="read-more-btn font-medium byto-orange hover:underline text-sm">Read More &rarr;</a>
+                        </div>
+                        <div class="hidden article-full-content">
+                            <p>Optimizing delivery routes is a cornerstone of efficient logistics. It's not just about finding the shortest path; it's about creating the smartest one. This involves considering a multitude of factors: traffic patterns, vehicle capacity, delivery time windows, fuel consumption, and even driver well-being. By leveraging advanced routing algorithms and real-time data, companies like BYTO can significantly reduce operational costs, improve delivery times, and enhance customer satisfaction.</p>
+                            <p>One key strategy is dynamic routing, which allows for adjustments on the fly based on unforeseen circumstances like road closures or sudden traffic jams. Another is route consolidation, where multiple deliveries in the same vicinity are grouped together. Furthermore, incorporating telematics data from vehicles can provide insights into driving habits and vehicle performance, further refining route plans for optimal fuel efficiency and reduced wear and tear. Ultimately, a well-optimized route means happier customers, more productive drivers, and a healthier bottom line for the business.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1.5 card-top-accent" style="animation-delay: 0.65s;" data-post-id="2">
+                    <img src="https://placehold.co/600x360/FFF1D5/333333?text=Future+of+Logistics" alt="Futuristic logistics technology" class="w-full h-52 object-cover article-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-byto-text-primary mb-2.5 article-title">The Future of Logistics: Trends to Watch in 2025 and Beyond</h3>
+                        <p class="text-byto-text-secondary text-sm mb-4 article-excerpt">Explore the upcoming technological advancements and trends that are set to revolutionize the logistics industry.</p>
+                        <p class="text-byto-text-placeholder text-xs mb-5">Published on May 15, 2025</p>
+                        <div class="mt-auto">
+                            <a href="#" class="read-more-btn font-medium byto-orange hover:underline text-sm">Read More &rarr;</a>
+                        </div>
+                        <div class="hidden article-full-content">
+                            <p>The logistics industry is on the cusp of a major transformation, driven by rapid technological advancements. In 2025 and beyond, we can expect to see increased adoption of AI and machine learning for predictive analytics, demand forecasting, and autonomous decision-making. Drones and autonomous vehicles are poised to play a larger role in last-mile delivery, especially in urban and remote areas, promising faster and more cost-effective solutions.</p>
+                            <p>Blockchain technology will enhance transparency and security in supply chains, making it easier to track goods and verify their authenticity. The Internet of Things (IoT) will continue to connect every aspect of the supply chain, providing real-time data on shipments, warehouse conditions, and vehicle performance. Sustainability will also be a dominant trend, with a greater focus on electric vehicles, optimized routing to reduce emissions, and circular economy models. Companies that embrace these innovations will be well-positioned to thrive in the evolving logistics landscape.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1.5 card-top-accent" style="animation-delay: 0.8s;" data-post-id="3">
+                    <img src="https://placehold.co/600x360/FFF1D5/333333?text=Sustainable+Logistics" alt="Green logistics practices" class="w-full h-52 object-cover article-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-byto-text-primary mb-2.5 article-title">Sustainable Logistics: How BYTO is Driving Greener Deliveries</h3>
+                        <p class="text-byto-text-secondary text-sm mb-4 article-excerpt">Learn about BYTO's commitment to sustainability and the initiatives we're taking to reduce our environmental footprint.</p>
+                        <p class="text-byto-text-placeholder text-xs mb-5">Published on May 10, 2025</p>
+                         <div class="mt-auto">
+                            <a href="#" class="read-more-btn font-medium byto-orange hover:underline text-sm">Read More &rarr;</a>
+                        </div>
+                        <div class="hidden article-full-content">
+                            <p>Sustainability is no longer a buzzword in logistics; it's a business imperative. At BYTO, we are deeply committed to minimizing our environmental impact and promoting greener delivery practices. This commitment is reflected in our investments in fuel-efficient vehicles, our adoption of smart routing technologies that reduce mileage and emissions, and our efforts to optimize load capacities to ensure fewer empty miles.</p>
+                            <p>We are also exploring partnerships to expand our fleet of electric vehicles (EVs) for last-mile deliveries in urban centers. Beyond vehicle technology, BYTO is focused on reducing waste throughout the supply chain, from packaging optimization to promoting recycling programs with our partners. We believe that sustainable logistics is not only good for the planet but also makes good business sense, leading to cost savings and enhanced brand reputation. Our journey towards a greener future is ongoing, and we are dedicated to innovating and collaborating to make a positive difference.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pagination" class="py-10 text-center fade-in-section" style="animation-delay: 1.0s;">
+             <div class="inline-flex items-center space-x-1.5">
+                <button class="px-3.5 py-1.5 byto-orange-outline-btn rounded-md hover:bg-opacity-100 transition-colors duration-300 opacity-60 cursor-not-allowed text-sm" disabled>Previous</button>
+                <button class="px-3.5 py-1.5 byto-orange-bg text-white rounded-md text-sm">1</button>
+                <button class="px-3.5 py-1.5 byto-orange-outline-btn rounded-md hover:bg-opacity-100 transition-colors duration-300 text-sm">2</button>
+                <button class="px-3.5 py-1.5 byto-orange-outline-btn rounded-md hover:bg-opacity-100 transition-colors duration-300 text-sm">3</button>
+                <span class="px-3.5 py-1.5 text-byto-text-secondary text-sm">...</span>
+                <button class="px-3.5 py-1.5 byto-orange-outline-btn rounded-md hover:bg-opacity-100 transition-colors duration-300 text-sm">10</button>
+                <button class="px-3.5 py-1.5 byto-orange-outline-btn rounded-md hover:bg-opacity-100 transition-colors duration-300 text-sm">Next</button>
+            </div>
+        </section>
+
+        <section id="categories" class="py-12 md:py-16 bg-white rounded-xl shadow-lg fade-in-section mt-10" style="animation-delay: 1.2s;">
+            <h2 class="text-3xl font-bold text-byto-text-primary text-center mb-10 section-title">Explore Topics</h2>
+            <div class="flex flex-wrap justify-center gap-3 px-4">
+                <a href="#" class="byto-orange-outline-btn font-medium py-2 px-5 rounded-full text-sm transition-colors duration-300">Freight Management</a>
+                <a href="#" class="byto-orange-outline-btn font-medium py-2 px-5 rounded-full text-sm transition-colors duration-300">Technology & Innovation</a>
+                <a href="#" class="byto-orange-outline-btn font-medium py-2 px-5 rounded-full text-sm transition-colors duration-300">Last-Mile Delivery</a>
+                <a href="#" class="byto-orange-outline-btn font-medium py-2 px-5 rounded-full text-sm transition-colors duration-300">Sustainability</a>
+                <a href="#" class="byto-orange-outline-btn font-medium py-2 px-5 rounded-full text-sm transition-colors duration-300">Industry News</a>
+            </div>
+        </section>
+    </div>
+
+    <div id="fullPostModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeFullPostModal">&times;</span>
+            <img id="fullPostImage" src="" alt="Blog Post Image" class="w-full h-64 md:h-72 object-cover rounded-lg mb-6 shadow-sm">
+            <h2 id="fullPostTitle" class="text-2xl md:text-3xl font-semibold text-byto-text-primary mb-5"></h2>
+            <div id="fullPostContent" class="text-byto-text-secondary full-post-content"></div>
+        </div>
+    </div>
+<div id="footer"></div>
+
+    <script>
+fetch("header.html")
+        .then(res => res.text())
+        .then(data => document.getElementById("header").innerHTML = data);
+
+    fetch("footer.html")
+        .then(res => res.text())
+        .then(data => document.getElementById("footer").innerHTML = data);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const fullPostModal = document.getElementById('fullPostModal');
+            const closeFullPostModalBtn = document.getElementById('closeFullPostModal');
+            const fullPostImageElem = document.getElementById('fullPostImage');
+            const fullPostTitleElem = document.getElementById('fullPostTitle');
+            const fullPostContentElem = document.getElementById('fullPostContent');
+
+            // --- Intersection Observer for animations ---
+            const animatedSections = document.querySelectorAll('.fade-in-section');
+            const staggerItems = document.querySelectorAll('.stagger-fade-in > *');
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            animatedSections.forEach(section => observer.observe(section));
+            staggerItems.forEach((item, index) => {
+                // Adjust stagger delay for a smoother appearance
+                item.style.animationDelay = `${0.4 + index * 0.15}s`; 
+                observer.observe(item);
+            });
+
+            // --- "Read More" functionality ---
+            document.querySelectorAll('.read-more-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const card = button.closest('.blog-card');
+                    const title = card.querySelector('.article-title').textContent;
+                    const fullContentHTML = card.querySelector('.article-full-content').innerHTML;
+                    const imageUrl = card.querySelector('.article-image').src;
+
+                    fullPostTitleElem.textContent = title;
+                    fullPostContentElem.innerHTML = fullContentHTML;
+                    fullPostImageElem.src = imageUrl;
+                    fullPostImageElem.alt = title; 
+                    fullPostModal.style.display = 'block';
+                    document.body.style.overflow = 'hidden'; // Prevent background scroll when modal is open
+                });
+            });
+
+            if(closeFullPostModalBtn) {
+                closeFullPostModalBtn.onclick = () => {
+                    fullPostModal.style.display = 'none';
+                    document.body.style.overflow = 'auto'; // Restore scroll
+                }
+            }
+            
+            // Close modal when clicking outside of the modal content
+            window.onclick = (event) => {
+                if (event.target == fullPostModal) {
+                    fullPostModal.style.display = 'none';
+                    document.body.style.overflow = 'auto'; // Restore scroll
+                }
+            };
+        });
+    </script>
+
+</body>
+</html>
